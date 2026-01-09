@@ -19,7 +19,21 @@ function Calculator() {
     }
   }
 
+  const handleBackspace = () => {
+    setDisplayValue((prev) => {
+      if (prev === '0') return '0'
+      const updated = prev.slice(0, -1)
+      return updated === '' ? '0' : updated
+    })
+  }
+
   const handleButtonClick = (value) => {
+    // Handle backspace/delete
+    if (value === '⌫') {
+      handleBackspace()
+      return
+    }
+
     // Handle AC (All Clear)
     if (value === 'AC') {
       setDisplayValue('0')
@@ -157,11 +171,7 @@ function Calculator() {
     // Backspace for delete last digit
     if (key === 'Backspace') {
       event.preventDefault()
-      setDisplayValue((prev) => {
-        if (prev === '0') return '0'
-        const updated = prev.slice(0, -1)
-        return updated === '' ? '0' : updated
-      })
+      handleBackspace()
       return
     }
   }

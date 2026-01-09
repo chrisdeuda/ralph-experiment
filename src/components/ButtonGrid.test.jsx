@@ -32,7 +32,7 @@ describe('ButtonGrid', () => {
     render(<ButtonGrid onButtonClick={() => {}} />);
 
     expect(screen.getByRole('button', { name: 'AC' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '+/-' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '⌫' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '%' })).toBeInTheDocument();
   });
 

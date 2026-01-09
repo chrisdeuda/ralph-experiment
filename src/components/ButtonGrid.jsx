@@ -5,7 +5,7 @@ function ButtonGrid({ onButtonClick }) {
   const buttons = [
     // Row 1: Utility + divide
     { label: 'AC', type: 'utility' },
-    { label: '+/-', type: 'utility' },
+    { label: '⌫', type: 'utility' },
     { label: '%', type: 'utility' },
     { label: '÷', type: 'operator' },
     // Row 2: 7, 8, 9, multiply

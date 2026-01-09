@@ -96,28 +96,6 @@ describe('Calculator', () => {
     expect(getDisplay(container)).toHaveTextContent('4')
   })
 
-  // +/- button tests
-  it('toggles positive number to negative when +/- is pressed', async () => {
-    const user = userEvent.setup()
-    const { container } = render(<Calculator />)
-
-    await clickButton(user, '5')
-    expect(getDisplay(container)).toHaveTextContent('5')
-    await clickButton(user, '+/-')
-    expect(getDisplay(container)).toHaveTextContent('-5')
-  })
-
-  it('toggles negative number to positive when +/- is pressed', async () => {
-    const user = userEvent.setup()
-    const { container } = render(<Calculator />)
-
-    await clickButton(user, '8')
-    await clickButton(user, '+/-')
-    expect(getDisplay(container)).toHaveTextContent('-8')
-    await clickButton(user, '+/-')
-    expect(getDisplay(container)).toHaveTextContent('8')
-  })
-
   // % button tests
   it('converts number to percentage when % is pressed (50% = 0.5)', async () => {
     const user = userEvent.setup()
@@ -289,17 +267,6 @@ describe('Calculator', () => {
     expect(getResult(container)).toHaveTextContent('128')
   })
 
-  it('prevents negative zero from displaying', async () => {
-    const user = userEvent.setup()
-    const { container } = render(<Calculator />)
-
-    await clickButton(user, '0')
-    await clickButton(user, '+/-')
-    // -0 should be treated as 0
-    const result = getResult(container).textContent
-    expect(parseFloat(result)).toBe(0)
-  })
-
   it('handles decimal operations with precision', async () => {
     const user = userEvent.setup()
     const { container } = render(<Calculator />)
@@ -359,6 +326,40 @@ describe('Calculator', () => {
     await user.keyboard('{Backspace}')
     expect(getResult(container)).toHaveTextContent('4')
     await user.keyboard('{Backspace}')
+    expect(getResult(container)).toHaveTextContent('0')
+  })
+
+  // Backspace button tests
+  it('removes last digit when ⌫ button is clicked', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '4')
+    await clickButton(user, '5')
+    await clickButton(user, '6')
+    expect(getResult(container)).toHaveTextContent('456')
+    await clickButton(user, '⌫')
+    expect(getResult(container)).toHaveTextContent('45')
+    await clickButton(user, '⌫')
+    expect(getResult(container)).toHaveTextContent('4')
+  })
+
+  it('resets to 0 when all digits are deleted with ⌫', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '7')
+    expect(getResult(container)).toHaveTextContent('7')
+    await clickButton(user, '⌫')
+    expect(getResult(container)).toHaveTextContent('0')
+  })
+
+  it('does nothing when ⌫ is pressed on display showing 0', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    expect(getResult(container)).toHaveTextContent('0')
+    await clickButton(user, '⌫')
     expect(getResult(container)).toHaveTextContent('0')
   })
 

@@ -86,7 +86,7 @@ These tasks are designed to exercise all three model tiers (haiku/sonnet/opus).
 #### Medium Tasks (→ Sonnet)
 - [x] Implement keyboard support
   - **AC:** 0-9, +, -, *, /, Enter(=), Escape(AC), Backspace work
-- [ ] Create backspace/delete functionality
+- [x] Create backspace/delete functionality
   - **AC:** New ⌫ button removes last digit, shows on display
 - [ ] Add memory functions (MC, MR, M+, M-)
   - **AC:** Memory buttons work like iPhone calculator, small indicator when memory has value
