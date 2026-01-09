@@ -15,7 +15,7 @@ Each task = one commit. Complete in order. Write tests for each task.
   - **AC:** Display shows value prop, test: renders passed value
 
 ### In Progress
-- [ ] Set up Vitest with React Testing Library
+- [x] Set up Vitest with React Testing Library
   - **AC:** `npm test` runs, sample test passes
 - [ ] Add Button component for reusable calculator buttons
   - **AC:** Button renders label, fires onClick, test: click handler called

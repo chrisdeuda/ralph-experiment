@@ -48,3 +48,30 @@ Calculator component created with displayValue state initialized to '0', rendere
 
 ### Result
 Display component created and integrated into Calculator, showing current display value
+
+---
+
+## Task 4: Set up Vitest with React Testing Library
+**Status:** Completed | **Time:** 2026-01-09 12:39
+
+### Plan
+- Install Vitest, jsdom, and React Testing Library packages
+- Create vitest.config.js with React and jsdom configuration
+- Add test script to package.json
+- Create src/test/setup.js for testing utilities
+- Write sample test for Display component to verify setup
+
+### Actions
+- Installed vitest, jsdom, @testing-library/react, @testing-library/jest-dom, @testing-library/user-event
+- Created vitest.config.js with jsdom environment and globals enabled
+- Added "test" and "test:watch" scripts to package.json
+- Created src/test/setup.js importing jest-dom matchers
+- Created src/components/Display.test.jsx with 2 test cases
+
+### Result
+Testing infrastructure complete. `npm test` runs successfully with 2 passing tests.
+
+### Tests
+- Display.test.jsx: 2 tests (PASS)
+  - renders the passed value
+  - renders initial value of 0
