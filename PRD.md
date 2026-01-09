@@ -68,7 +68,7 @@ Each task = one commit. Complete in order. Write tests for each task.
   - **AC:** Pressing +/- toggles positive/negative
 - [x] Add % button for percentage
   - **AC:** 50% = 0.5
-- [ ] Show expression above result (like iPhone: "8×2" above "16")
+- [x] Show expression above result (like iPhone: "8×2" above "16")
   - **AC:** Display shows both expression and current result
 
 ## Tech Stack

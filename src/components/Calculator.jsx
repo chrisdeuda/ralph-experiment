@@ -7,6 +7,7 @@ function Calculator() {
   const [firstOperand, setFirstOperand] = useState(null)
   const [operator, setOperator] = useState(null)
   const [waitingForSecondOperand, setWaitingForSecondOperand] = useState(false)
+  const [expression, setExpression] = useState('')
 
   const calculate = (first, second, op) => {
     switch (op) {
@@ -25,6 +26,7 @@ function Calculator() {
       setFirstOperand(null)
       setOperator(null)
       setWaitingForSecondOperand(false)
+      setExpression('')
       return
     }
 
@@ -52,10 +54,12 @@ function Calculator() {
 
       if (firstOperand === null) {
         setFirstOperand(currentValue)
+        setExpression(`${displayValue}${value}`)
       } else if (operator) {
         const result = calculate(firstOperand, currentValue, operator)
         setDisplayValue(String(result))
         setFirstOperand(result)
+        setExpression(`${result}${value}`)
       }
 
       setOperator(value)
@@ -68,6 +72,7 @@ function Calculator() {
       if (operator && firstOperand !== null) {
         const currentValue = parseFloat(displayValue)
         const result = calculate(firstOperand, currentValue, operator)
+        setExpression(`${firstOperand}${operator}${displayValue}`)
         setDisplayValue(String(result))
         setFirstOperand(null)
         setOperator(null)
@@ -95,7 +100,7 @@ function Calculator() {
 
   return (
     <div className="calculator">
-      <Display value={displayValue} />
+      <Display value={displayValue} expression={expression} />
       <ButtonGrid onButtonClick={handleButtonClick} />
     </div>
   )

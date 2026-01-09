@@ -429,3 +429,42 @@ AC (All Clear) button functionality implemented. Pressing AC resets display to '
 - e2e/calculator.spec.js: 3 tests (PASS)
 
 ---
+
+## Task 15: Show expression above result (like iPhone: "8×2" above "16")
+**Status:** In Progress | **Time:** 2026-01-09 13:45 | **Model:** sonnet
+
+### Plan
+- Update Display component to show both expression and result
+- Modify Calculator state to track current expression string
+- Update Calculator logic to build expression as user interacts
+- Style Display to show expression above result (smaller text)
+- Write unit tests to verify expression display
+- Verify AC: Display shows both expression and current result
+
+### Actions
+- [13:46] Updating Calculator.jsx to track expression state
+- [13:47] Updated Display.jsx to show both expression and result
+- [13:47] Updating App.css to style expression above result
+- [13:48] Adding unit tests for expression display to Calculator.test.jsx
+- [13:48] Ran ESLint --fix: no errors
+- [13:48] Unit tests: 32 passed (20 in Calculator.test.jsx, +3 new expression tests)
+- [13:48] E2E TEST FAILED: Test expects '5' but got '2+35' - display now contains expression
+- [13:49] FIX ATTEMPT: Updating e2e tests to check .result instead of .display
+- [13:49] E2E tests: 3 passed (including expression display validation)
+
+### Result
+**Status:** Completed | **Completed:** 13:49
+
+Expression display feature implemented. The calculator now shows the expression (e.g., "8×2") above the result (e.g., "16"), matching iPhone calculator behavior. Expression is built as users interact with operators and displayed after pressing equals. AC button clears both expression and result.
+
+### Tests
+- Calculator.test.jsx: 20 tests (PASS) - includes 3 new expression display tests
+  - shows expression above result after calculation (8×2=16)
+  - shows expression for different operations
+  - clears expression when AC is pressed
+- e2e/calculator.spec.js: 3 tests (PASS) - updated to validate both expression and result
+  - renders with display showing 0
+  - clicking digits updates display
+  - basic calculation works (checks expression "2+3" and result "5")
+
+---

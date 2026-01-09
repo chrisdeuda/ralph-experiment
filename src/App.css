@@ -52,15 +52,26 @@
 
 .display {
   color: #fff;
-  font-size: 3rem;
-  font-weight: 300;
   text-align: right;
   padding: 20px 16px;
   min-height: 100px;
   display: flex;
+  flex-direction: column;
   align-items: flex-end;
   justify-content: flex-end;
   word-break: break-all;
+}
+
+.display .expression {
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+.display .result {
+  font-size: 3rem;
+  font-weight: 300;
 }
 
 .button-grid {

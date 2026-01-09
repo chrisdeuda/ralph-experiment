@@ -5,6 +5,8 @@ import Calculator from './Calculator'
 
 describe('Calculator', () => {
   const getDisplay = (container) => container.querySelector('.display')
+  const getExpression = (container) => container.querySelector('.expression')
+  const getResult = (container) => container.querySelector('.result')
   const clickButton = async (user, label) => {
     const buttons = screen.getAllByRole('button')
     const button = buttons.find(btn => btn.textContent === label)
@@ -196,5 +198,50 @@ describe('Calculator', () => {
     await clickButton(user, '4')
     await clickButton(user, '=')
     expect(getDisplay(container)).toHaveTextContent('9')
+  })
+
+  // Expression display tests - AC: Display shows both expression and current result
+  it('shows expression above result after calculation (8×2=16)', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '8')
+    await clickButton(user, '×')
+    await clickButton(user, '2')
+    await clickButton(user, '=')
+
+    // Check expression is displayed
+    expect(getExpression(container)).toHaveTextContent('8×2')
+    // Check result is displayed
+    expect(getResult(container)).toHaveTextContent('16')
+  })
+
+  it('shows expression for different operations', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '5')
+    await clickButton(user, '+')
+    await clickButton(user, '3')
+    await clickButton(user, '=')
+
+    expect(getExpression(container)).toHaveTextContent('5+3')
+    expect(getResult(container)).toHaveTextContent('8')
+  })
+
+  it('clears expression when AC is pressed', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '5')
+    await clickButton(user, '+')
+    await clickButton(user, '3')
+    await clickButton(user, '=')
+
+    expect(getExpression(container)).toHaveTextContent('5+3')
+
+    await clickButton(user, 'AC')
+    expect(getExpression(container)).toBeNull()
+    expect(getResult(container)).toHaveTextContent('0')
   })
 })
