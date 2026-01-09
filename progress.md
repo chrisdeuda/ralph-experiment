@@ -100,3 +100,31 @@ Button component created with label prop display and onClick handler. All accept
   - renders the label
   - fires onClick when clicked
   - renders different labels correctly
+
+---
+
+## Task 6: Create ButtonGrid component with digit buttons (0-9) and decimal point
+**Status:** Completed | **Time:** 2026-01-09 12:47
+
+### Plan
+- Create src/components/ButtonGrid.jsx component
+- Render digit buttons 0-9 using the Button component
+- Add decimal point button
+- Accept onButtonClick prop to handle button presses
+- Write ButtonGrid.test.jsx with tests for all buttons present
+
+### Actions
+- Created src/components/ButtonGrid.jsx with digits 0-9 and decimal point
+- Uses Button component for each digit
+- Accepts onButtonClick prop to handle button presses
+- Created src/components/ButtonGrid.test.jsx with 4 test cases
+
+### Result
+ButtonGrid component created with 11 buttons (0-9 and decimal). All buttons render correctly and fire onButtonClick with correct value.
+
+### Tests
+- ButtonGrid.test.jsx: 4 tests (PASS)
+  - renders all digit buttons 0-9
+  - renders decimal point button
+  - renders exactly 11 buttons
+  - calls onButtonClick with correct digit when clicked

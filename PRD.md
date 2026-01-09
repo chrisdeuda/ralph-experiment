@@ -19,7 +19,7 @@ Each task = one commit. Complete in order. Write tests for each task.
   - **AC:** `npm test` runs, sample test passes
 - [x] Add Button component for reusable calculator buttons
   - **AC:** Button renders label, fires onClick, test: click handler called
-- [ ] Create ButtonGrid component with digit buttons (0-9) and decimal point
+- [x] Create ButtonGrid component with digit buttons (0-9) and decimal point
   - **AC:** 10 digit buttons + decimal render, test: all buttons present
 - [ ] Implement digit input - clicking numbers updates display
   - **AC:** Click "5" shows "5", click "3" shows "53", test: display updates on click
