@@ -19,16 +19,19 @@ for ((i=1; i<=$1; i++)); do
      ### Plan \
      - [step 1] \
      - [step 2] \
-  4. Implement the task. As you work, add to the ### Actions section: \
+  4. Implement the task AND write tests to verify the acceptance criteria (AC). \
+  5. As you work, add to the ### Actions section: \
      ### Actions \
      - [action taken] \
      - [file created/modified] \
-  5. Run linting: npm run lint -- --fix (if available) or fix any lint errors manually. \
-  6. When done, update progress.md: \
+  6. Run linting: npm run lint -- --fix \
+  7. Run tests: npm test (must pass before completing) \
+  8. When done, update progress.md: \
      - Change Status to: **Status:** Completed \
      - Add ### Result section with what was achieved \
-  7. Mark the task as complete in PRD.md by changing [ ] to [x]. \
-  8. Commit all changes with a descriptive message. \
+     - Add ### Tests section listing tests written and pass/fail status \
+  9. Mark the task as complete in PRD.md by changing [ ] to [x]. \
+  10. Commit all changes with a descriptive message. \
   ONLY WORK ON A SINGLE TASK. \
   If all tasks are complete, output exactly: COMPLETE")
 
