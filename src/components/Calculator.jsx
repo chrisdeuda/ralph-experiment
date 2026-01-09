@@ -37,6 +37,15 @@ function Calculator() {
       return
     }
 
+    // Handle % (percentage)
+    if (value === '%') {
+      setDisplayValue((prev) => {
+        const num = parseFloat(prev)
+        return String(num / 100)
+      })
+      return
+    }
+
     // Handle operators
     if (['+', '-', '×', '÷'].includes(value)) {
       const currentValue = parseFloat(displayValue)

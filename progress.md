@@ -393,3 +393,39 @@ AC (All Clear) button functionality implemented. Pressing AC resets display to '
   - toggles positive number to negative when +/- is pressed
   - toggles negative number to positive when +/- is pressed
 - e2e/calculator.spec.js: 3 tests (PASS)
+
+---
+
+## Task 14: Add % button for percentage
+**Status:** In Progress | **Time:** 2026-01-09 13:41 | **Model:** sonnet
+
+### Plan
+- % button already exists in ButtonGrid (from iPhone layout)
+- Add percentage logic to Calculator component when % button is pressed
+- Divide displayValue by 100 (50% = 0.5)
+- Write unit tests to verify % converts correctly
+- Verify AC acceptance criteria met
+
+### Actions
+- [13:41] Updated Calculator.jsx with % percentage handler (lines 40-47)
+- [13:43] Adding unit tests for % button behavior to Calculator.test.jsx
+- [13:43] Added 2 unit tests for % button (50% = 0.5, 25% = 0.25)
+- [13:43] Running ESLint --fix
+- [13:43] Lint: clean (no errors)
+- [13:43] Running unit tests
+- [13:43] Unit tests: 29 passed (17 in Calculator.test.jsx, +2 new % tests)
+- [13:43] Running e2e tests
+- [13:43] E2E tests: 3 passed
+
+### Result
+**Status:** Completed | **Completed:** 13:43
+
+% (percentage) button functionality implemented. Pressing % divides the current display value by 100, converting 50 to 0.5, 25 to 0.25, etc. The button was already present in the iPhone layout; the handler logic and tests were added.
+
+### Tests
+- Calculator.test.jsx: 17 tests (PASS) - includes 2 new % button tests
+  - converts number to percentage when % is pressed (50% = 0.5)
+  - converts different numbers to percentage correctly
+- e2e/calculator.spec.js: 3 tests (PASS)
+
+---

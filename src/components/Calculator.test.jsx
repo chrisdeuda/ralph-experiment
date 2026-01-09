@@ -116,6 +116,29 @@ describe('Calculator', () => {
     expect(getDisplay(container)).toHaveTextContent('8')
   })
 
+  // % button tests
+  it('converts number to percentage when % is pressed (50% = 0.5)', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '5')
+    await clickButton(user, '0')
+    expect(getDisplay(container)).toHaveTextContent('50')
+    await clickButton(user, '%')
+    expect(getDisplay(container)).toHaveTextContent('0.5')
+  })
+
+  it('converts different numbers to percentage correctly', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '2')
+    await clickButton(user, '5')
+    expect(getDisplay(container)).toHaveTextContent('25')
+    await clickButton(user, '%')
+    expect(getDisplay(container)).toHaveTextContent('0.25')
+  })
+
   // Operation tests per AC: 2+3=5, 5-3=2, 4×3=12, 8÷2=4
   it('performs addition: 2+3=5', async () => {
     const user = userEvent.setup()
