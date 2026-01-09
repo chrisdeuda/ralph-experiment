@@ -71,6 +71,34 @@ Each task = one commit. Complete in order. Write tests for each task.
 - [x] Show expression above result (like iPhone: "8×2" above "16")
   - **AC:** Display shows both expression and current result
 
+### Phase 2: Model-Switching Test Features
+
+These tasks are designed to exercise all three model tiers (haiku/sonnet/opus).
+
+#### Simple Tasks (→ Haiku)
+- [ ] Fix display overflow for long numbers
+  - **AC:** Numbers > 9 digits show scientific notation or truncate gracefully
+- [ ] Clean up unused CSS classes
+  - **AC:** Remove any orphaned styles, run lint check
+- [ ] Add test coverage for edge cases
+  - **AC:** Test division by zero, max number handling, rapid button clicks
+
+#### Medium Tasks (→ Sonnet)
+- [ ] Implement keyboard support
+  - **AC:** 0-9, +, -, *, /, Enter(=), Escape(AC), Backspace work
+- [ ] Create backspace/delete functionality
+  - **AC:** New ⌫ button removes last digit, shows on display
+- [ ] Add memory functions (MC, MR, M+, M-)
+  - **AC:** Memory buttons work like iPhone calculator, small indicator when memory has value
+
+#### Complex Tasks (→ Opus)
+- [ ] Refactor Calculator to use useReducer for state management
+  - **AC:** All existing tests pass, cleaner state logic, actions clearly defined
+- [ ] Architect calculation history with undo feature
+  - **AC:** Last 10 calculations stored, undo button reverts to previous state
+- [ ] Debug and handle all numeric edge cases
+  - **AC:** Infinity, NaN, -0, floating point errors (0.1+0.2) all handled gracefully
+
 ## Tech Stack
 
 - React (Vite template)
