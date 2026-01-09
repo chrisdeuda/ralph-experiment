@@ -23,11 +23,12 @@ for ((i=1; i<=$1; i++)); do
      ### Actions \
      - [action taken] \
      - [file created/modified] \
-  5. When done, update progress.md: \
+  5. Run linting: npm run lint -- --fix (if available) or fix any lint errors manually. \
+  6. When done, update progress.md: \
      - Change Status to: **Status:** Completed \
      - Add ### Result section with what was achieved \
-  6. Mark the task as complete in PRD.md by changing [ ] to [x]. \
-  7. Commit all changes with a descriptive message. \
+  7. Mark the task as complete in PRD.md by changing [ ] to [x]. \
+  8. Commit all changes with a descriptive message. \
   ONLY WORK ON A SINGLE TASK. \
   If all tasks are complete, output exactly: COMPLETE")
 
