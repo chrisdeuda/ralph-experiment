@@ -363,4 +363,90 @@ describe('Calculator', () => {
     expect(getResult(container)).toHaveTextContent('0')
   })
 
+  it('stores value in memory when M+ is pressed', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '5')
+    await clickButton(user, 'M+')
+
+    // Memory indicator should appear
+    const memoryIndicator = container.querySelector('.memory-indicator')
+    expect(memoryIndicator).toBeInTheDocument()
+    expect(memoryIndicator).toHaveTextContent('M')
+  })
+
+  it('recalls value from memory when MR is pressed', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '7')
+    await clickButton(user, 'M+')
+    await clickButton(user, '3')
+    await clickButton(user, 'MR')
+
+    expect(getResult(container)).toHaveTextContent('7')
+  })
+
+  it('adds to memory when M+ is pressed multiple times', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '5')
+    await clickButton(user, 'M+')
+    await clickButton(user, '3')
+    await clickButton(user, 'M+')
+    await clickButton(user, 'MR')
+
+    expect(getResult(container)).toHaveTextContent('8')
+  })
+
+  it('subtracts from memory when M- is pressed', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '1')
+    await clickButton(user, '0')
+    await clickButton(user, 'M+')
+    await clickButton(user, '3')
+    await clickButton(user, 'M-')
+    await clickButton(user, 'MR')
+
+    expect(getResult(container)).toHaveTextContent('7')
+  })
+
+  it('clears memory when MC is pressed', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '5')
+    await clickButton(user, 'M+')
+
+    // Memory indicator should appear
+    let memoryIndicator = container.querySelector('.memory-indicator')
+    expect(memoryIndicator).toBeInTheDocument()
+
+    await clickButton(user, 'MC')
+
+    // Memory indicator should disappear
+    memoryIndicator = container.querySelector('.memory-indicator')
+    expect(memoryIndicator).not.toBeInTheDocument()
+  })
+
+  it('memory persists across calculations', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '5')
+    await clickButton(user, 'M+')
+    await clickButton(user, '2')
+    await clickButton(user, '+')
+    await clickButton(user, '3')
+    await clickButton(user, '=')
+    expect(getResult(container)).toHaveTextContent('5')
+
+    await clickButton(user, 'MR')
+    expect(getResult(container)).toHaveTextContent('5')
+  })
+
 })

@@ -36,11 +36,20 @@ describe('ButtonGrid', () => {
     expect(screen.getByRole('button', { name: '%' })).toBeInTheDocument();
   });
 
-  it('renders exactly 19 buttons (iPhone calculator layout)', () => {
+  it('renders memory buttons', () => {
+    render(<ButtonGrid onButtonClick={() => {}} />);
+
+    expect(screen.getByRole('button', { name: 'MC' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'MR' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'M+' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'M-' })).toBeInTheDocument();
+  });
+
+  it('renders exactly 23 buttons (iPhone calculator layout with memory)', () => {
     render(<ButtonGrid onButtonClick={() => {}} />);
 
     const buttons = screen.getAllByRole('button');
-    expect(buttons).toHaveLength(19);
+    expect(buttons).toHaveLength(23);
   });
 
   it('calls onButtonClick with correct value when clicked', async () => {

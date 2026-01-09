@@ -1,8 +1,13 @@
 import Button from './Button';
 
 function ButtonGrid({ onButtonClick }) {
-  // iPhone calculator layout: 5 rows × 4 columns
+  // iPhone calculator layout with memory buttons: 6 rows × 4 columns
   const buttons = [
+    // Row 0: Memory functions
+    { label: 'MC', type: 'utility' },
+    { label: 'MR', type: 'utility' },
+    { label: 'M+', type: 'utility' },
+    { label: 'M-', type: 'utility' },
     // Row 1: Utility + divide
     { label: 'AC', type: 'utility' },
     { label: '⌫', type: 'utility' },

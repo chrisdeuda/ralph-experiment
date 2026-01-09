@@ -38,4 +38,17 @@ describe('Display', () => {
     expect(expression.textContent).toBe('2+3')
     expect(result.textContent).toBe('5')
   })
+
+  it('shows memory indicator when hasMemory is true', () => {
+    const { container } = render(<Display value="5" hasMemory={true} />)
+    const memoryIndicator = container.querySelector('.memory-indicator')
+    expect(memoryIndicator).toBeInTheDocument()
+    expect(memoryIndicator.textContent).toBe('M')
+  })
+
+  it('does not show memory indicator when hasMemory is false', () => {
+    const { container } = render(<Display value="5" hasMemory={false} />)
+    const memoryIndicator = container.querySelector('.memory-indicator')
+    expect(memoryIndicator).not.toBeInTheDocument()
+  })
 })

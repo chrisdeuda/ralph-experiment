@@ -8,6 +8,7 @@ function Calculator() {
   const [operator, setOperator] = useState(null)
   const [waitingForSecondOperand, setWaitingForSecondOperand] = useState(false)
   const [expression, setExpression] = useState('')
+  const [memoryValue, setMemoryValue] = useState(0)
 
   const calculate = (first, second, op) => {
     switch (op) {
@@ -27,7 +28,49 @@ function Calculator() {
     })
   }
 
+  const handleMemoryClear = () => {
+    setMemoryValue(0)
+  }
+
+  const handleMemoryRecall = () => {
+    setDisplayValue(String(memoryValue))
+    setWaitingForSecondOperand(true)
+  }
+
+  const handleMemoryAdd = () => {
+    const currentValue = parseFloat(displayValue)
+    setMemoryValue((prev) => prev + currentValue)
+    setWaitingForSecondOperand(true)
+  }
+
+  const handleMemorySubtract = () => {
+    const currentValue = parseFloat(displayValue)
+    setMemoryValue((prev) => prev - currentValue)
+    setWaitingForSecondOperand(true)
+  }
+
   const handleButtonClick = (value) => {
+    // Handle memory functions
+    if (value === 'MC') {
+      handleMemoryClear()
+      return
+    }
+
+    if (value === 'MR') {
+      handleMemoryRecall()
+      return
+    }
+
+    if (value === 'M+') {
+      handleMemoryAdd()
+      return
+    }
+
+    if (value === 'M-') {
+      handleMemorySubtract()
+      return
+    }
+
     // Handle backspace/delete
     if (value === '⌫') {
       handleBackspace()
@@ -185,7 +228,7 @@ function Calculator() {
 
   return (
     <div className="calculator">
-      <Display value={displayValue} expression={expression} />
+      <Display value={displayValue} expression={expression} hasMemory={memoryValue !== 0} />
       <ButtonGrid onButtonClick={handleButtonClick} />
     </div>
   )

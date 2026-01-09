@@ -16,6 +16,17 @@ fi
 ITERATIONS=$1
 MODEL_OVERRIDE="${2:-auto}"
 
+# Notification helper
+notify() {
+  local title="$1"
+  local msg="$2"
+  local sound="${3:-Glass}"
+  osascript <<EOF 2>/dev/null || true
+display notification "$msg" with title "$title" sound name "$sound"
+EOF
+  say "$msg" 2>/dev/null || true
+}
+
 echo "=== Ralph AFK Mode ==="
 echo "Iterations: $ITERATIONS"
 echo "Model: $MODEL_OVERRIDE"
@@ -44,9 +55,11 @@ for ((i=1; i<=$ITERATIONS; i++)); do
   if [[ "$result" == *"COMPLETE"* ]]; then
     echo ""
     echo "PRD complete after $i iterations."
+    notify "Ralph AFK Complete" "All tasks completed!"
     exit 0
   fi
 done
 
 echo ""
 echo "Reached iteration limit ($ITERATIONS). Check progress.md for status."
+notify "Ralph AFK Done" "Iteration limit reached" "Ping"

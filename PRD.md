@@ -88,7 +88,7 @@ These tasks are designed to exercise all three model tiers (haiku/sonnet/opus).
   - **AC:** 0-9, +, -, *, /, Enter(=), Escape(AC), Backspace work
 - [x] Create backspace/delete functionality
   - **AC:** New ⌫ button removes last digit, shows on display
-- [ ] Add memory functions (MC, MR, M+, M-)
+- [x] Add memory functions (MC, MR, M+, M-)
   - **AC:** Memory buttons work like iPhone calculator, small indicator when memory has value
 
 #### Complex Tasks (→ Opus)

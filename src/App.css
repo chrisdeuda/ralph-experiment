@@ -24,6 +24,16 @@
   align-items: flex-end;
   justify-content: flex-end;
   word-break: break-all;
+  position: relative;
+}
+
+.display .memory-indicator {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  font-size: 0.9rem;
+  color: #ff9f0a;
+  font-weight: 600;
 }
 
 .display .expression {

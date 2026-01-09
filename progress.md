@@ -635,3 +635,54 @@ Backspace/delete functionality implemented with visual ⌫ button. The button re
   - resets to 0 when all digits are deleted with ⌫
   - does nothing when ⌫ is pressed on display showing 0
 - ButtonGrid.test.jsx: 7 tests (PASS) - updated to verify ⌫ button present instead of +/-
+
+---
+
+## Task 21: Add memory functions (MC, MR, M+, M-)
+**Status:** In Progress | **Time:** 2026-01-09 14:15 | **Model:** sonnet
+
+### Plan
+- Add memory state to Calculator component (memoryValue)
+- Create handlers for MC (memory clear), MR (memory recall), M+ (memory add), M- (memory subtract)
+- Add memory buttons to ButtonGrid layout
+- Add visual memory indicator when memory has a value
+- Write unit tests to verify all memory functions work correctly
+- Verify AC: Memory buttons work like iPhone calculator, small indicator when memory has value
+
+### Actions
+- [14:18] Adding memory state to Calculator.jsx (memoryValue)
+- [14:19] Created memory handlers (MC, MR, M+, M-) in Calculator.jsx
+- [14:19] Updated Display.jsx to show memory indicator when memory has value
+- [14:19] Adding memory buttons to ButtonGrid.jsx
+- [14:19] Added CSS styling for memory indicator (orange 'M' in top-left corner)
+- [14:19] Writing unit tests for memory functions in Calculator.test.jsx
+- [14:20] Added 6 unit tests for memory functions to Calculator.test.jsx
+- [14:20] Updated ButtonGrid.test.jsx to test for 23 buttons and verify memory buttons
+- [14:20] Added 2 unit tests to Display.test.jsx for memory indicator
+- [14:20] Running ESLint --fix
+- [14:21] Lint: 1 warning (react-hooks exhaustive-deps - acceptable tradeoff)
+- [14:21] Running unit tests
+- [14:21] TEST FAILED: 'subtracts from memory when M- is pressed' expects 7, got -93
+- [14:21] INVESTIGATING: Memory subtract test failure
+- [14:21] FIX ATTEMPT: Added setWaitingForSecondOperand(true) to M+ and M- handlers
+- [14:21] Running unit tests again
+- [14:22] Unit tests: 54 passed (35 in Calculator.test.jsx, +6 new memory tests, 8 in ButtonGrid.test.jsx, +1 new, 8 in Display.test.jsx, +2 new)
+
+### Result
+**Status:** Completed | **Completed:** 14:22
+
+Memory functions implemented matching iPhone calculator behavior. All four memory buttons (MC, MR, M+, M-) work correctly. Memory indicator 'M' appears in orange at top-left of display when memory contains a non-zero value. Memory persists across calculations and is cleared only by MC button. After M+ or M- operations, the next digit input replaces the current display value.
+
+### Tests
+- Calculator.test.jsx: 35 tests (PASS) - includes 6 new memory function tests
+  - stores value in memory when M+ is pressed
+  - recalls value from memory when MR is pressed
+  - adds to memory when M+ is pressed multiple times
+  - subtracts from memory when M- is pressed
+  - clears memory when MC is pressed
+  - memory persists across calculations
+- ButtonGrid.test.jsx: 8 tests (PASS) - includes 1 new memory buttons test, updated count to 23 buttons
+  - renders memory buttons (MC, MR, M+, M-)
+- Display.test.jsx: 8 tests (PASS) - includes 2 new memory indicator tests
+  - shows memory indicator when hasMemory is true
+  - does not show memory indicator when hasMemory is false
