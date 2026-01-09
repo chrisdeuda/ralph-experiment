@@ -303,3 +303,33 @@ All four arithmetic operations implemented (+, -, ×, ÷). Calculator correctly 
   - renders with display showing 0
   - clicking digits updates display
   - basic calculation works (2+3=5)
+
+---
+
+## Task 11: Add equals button to calculate result
+**Status:** In Progress | **Time:** 2026-01-09 13:19
+
+### Plan
+- Verify equals button already exists in ButtonGrid (from iPhone layout)
+- Verify equals button triggers calculation in Calculator component
+- Write specific unit tests for equals button behavior
+- Verify AC: Pressing = shows computed result
+
+### Actions
+- [13:19] Reviewed ButtonGrid.jsx - equals button exists (line 29, label: '=', type: 'operator')
+- [13:19] Reviewed Calculator.jsx - equals handler implemented (lines 39-50)
+- [13:19] Reviewed Calculator.test.jsx - equals button tested in all operation tests (2+3=5, 5-3=2, 4×3=12, 8÷2=4)
+- [13:19] DISCOVERY: Equals button already fully implemented in Task 10 operations work
+- [13:20] Running tests to verify AC compliance
+- [13:20] Lint: clean (no errors)
+- [13:20] Unit tests: 23 passed (4 test files)
+- [13:20] E2E tests: 3 passed
+
+### Result
+**Status:** Completed | **Completed:** 13:20
+
+Equals button was already implemented as part of Task 10 (operations). The button exists in ButtonGrid, handler exists in Calculator, and tests verify AC (pressing = shows computed result via 2+3=5, 5-3=2, 4×3=12, 8÷2=4 tests).
+
+### Tests
+- Calculator.test.jsx: 11 tests (PASS) - equals button tested via operation tests
+- e2e/calculator.spec.js: 3 tests (PASS) - includes 2+3=5 calculation test

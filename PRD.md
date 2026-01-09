@@ -60,7 +60,7 @@ Each task = one commit. Complete in order. Write tests for each task.
 ### Remaining Features
 - [x] Implement all operations (+, -, ×, ÷)
   - **AC:** 2+3=5, 5-3=2, 4×3=12, 8÷2=4
-- [ ] Add equals button to calculate result
+- [x] Add equals button to calculate result
   - **AC:** Pressing = shows computed result
 - [ ] Add AC (All Clear) button to reset
   - **AC:** AC resets display to '0'
