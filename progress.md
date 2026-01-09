@@ -128,3 +128,39 @@ ButtonGrid component created with 11 buttons (0-9 and decimal). All buttons rend
   - renders decimal point button
   - renders exactly 11 buttons
   - calls onButtonClick with correct digit when clicked
+
+---
+
+## Task 7: Implement digit input - clicking numbers updates display
+**Status:** In Progress | **Time:** 2026-01-09 12:49
+
+### Plan
+- Update Calculator component to handle digit input via handleButtonClick function
+- Connect ButtonGrid's onButtonClick to Calculator's state update logic
+- Implement logic: first digit replaces '0', subsequent digits append
+- Handle decimal point input correctly
+- Write Calculator.test.jsx with tests for digit input behavior
+- Verify AC: Click "5" shows "5", click "3" shows "53"
+
+### Actions
+- [12:50] Updated Calculator.jsx with handleButtonClick function for digit input
+- [12:50] Imported and connected ButtonGrid component to Calculator
+- [12:50] Created Calculator.test.jsx with 6 test cases for digit input behavior
+- [12:51] TEST FAILED: 2 tests fail - multiple elements match text (display and button both show same digit)
+- [12:51] FIX ATTEMPT: Update tests to use getByRole('button') for clicking and specific selector for display
+- [12:51] Refactored tests with helper functions: getDisplay() and clickButton() for reliable element selection
+- [12:52] All tests pass (15 tests across 4 files)
+
+### Result
+**Status:** Completed | **Completed:** 12:52
+
+Digit input implemented in Calculator. Clicking digits updates display - first digit replaces initial '0', subsequent digits append. Decimal point handled correctly with prevention of multiple decimals.
+
+### Tests
+- Calculator.test.jsx: 6 tests (PASS)
+  - displays initial value of 0
+  - displays clicked digit replacing initial 0
+  - appends digits when clicking multiple numbers
+  - handles decimal point input
+  - prevents multiple decimal points
+  - allows leading decimal point

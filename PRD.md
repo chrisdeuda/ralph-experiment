@@ -21,7 +21,7 @@ Each task = one commit. Complete in order. Write tests for each task.
   - **AC:** Button renders label, fires onClick, test: click handler called
 - [x] Create ButtonGrid component with digit buttons (0-9) and decimal point
   - **AC:** 10 digit buttons + decimal render, test: all buttons present
-- [ ] Implement digit input - clicking numbers updates display
+- [x] Implement digit input - clicking numbers updates display
   - **AC:** Click "5" shows "5", click "3" shows "53", test: display updates on click
 - [ ] Add operation buttons (+, -, *, /)
   - **AC:** 4 operation buttons render, test: buttons present and clickable
