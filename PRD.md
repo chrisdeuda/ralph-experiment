@@ -6,7 +6,7 @@ A minimal React calculator with basic arithmetic operations.
 
 Each task = one commit. Complete in order.
 
-- [ ] Initialize React project with Vite (npm create vite@latest . -- --template react)
+- [x] Initialize React project with Vite (npm create vite@latest . -- --template react)
 - [ ] Create Calculator component with basic structure and state for display value
 - [ ] Add Display component showing current value
 - [ ] Add Button component for reusable calculator buttons
