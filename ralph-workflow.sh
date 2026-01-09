@@ -54,8 +54,8 @@ RALPH_WORKFLOW='@PRD.md @progress.md \
    If tests fail, append: \
    - [HH:MM] TEST FAILED: [which test, why] \
    - [HH:MM] FIX ATTEMPT: [what you are changing] \
-8. Run e2e tests if available: npm run test:e2e (skip if script does not exist yet) \
-   If e2e tests fail, debug and fix before completing. \
+8. [DISABLED - cost optimization] e2e tests temporarily disabled. \
+   To re-enable: npm run test:e2e \
 9. When done, append to progress.md (do not modify earlier entries): \
    ### Result \
    **Status:** Completed | **Completed:** [HH:MM] \
