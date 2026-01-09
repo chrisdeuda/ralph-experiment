@@ -17,7 +17,7 @@ Each task = one commit. Complete in order. Write tests for each task.
 ### In Progress
 - [x] Set up Vitest with React Testing Library
   - **AC:** `npm test` runs, sample test passes
-- [ ] Add Button component for reusable calculator buttons
+- [x] Add Button component for reusable calculator buttons
   - **AC:** Button renders label, fires onClick, test: click handler called
 - [ ] Create ButtonGrid component with digit buttons (0-9) and decimal point
   - **AC:** 10 digit buttons + decimal render, test: all buttons present

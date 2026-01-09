@@ -75,3 +75,28 @@ Testing infrastructure complete. `npm test` runs successfully with 2 passing tes
 - Display.test.jsx: 2 tests (PASS)
   - renders the passed value
   - renders initial value of 0
+
+---
+
+## Task 5: Add Button component for reusable calculator buttons
+**Status:** Completed | **Time:** 2026-01-09 12:42
+
+### Plan
+- Create src/components/Button.jsx with label and onClick props
+- Style button for calculator use
+- Write Button.test.jsx with tests for rendering and click handling
+- Verify AC: Button renders label, fires onClick, test confirms click handler called
+
+### Actions
+- Created src/components/Button.jsx with label and onClick props
+- Added className for future styling
+- Created src/components/Button.test.jsx with 3 test cases
+
+### Result
+Button component created with label prop display and onClick handler. All acceptance criteria met.
+
+### Tests
+- Button.test.jsx: 3 tests (PASS)
+  - renders the label
+  - fires onClick when clicked
+  - renders different labels correctly
