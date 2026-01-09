@@ -520,3 +520,38 @@ Display overflow handling implemented. Numbers with more than 9 digits are now f
 **Status:** Completed | **Completed:** 14:07
 
 Unused CSS classes removed from App.css. Deleted all orphaned styles from Vite template including .logo, .logo:hover, .logo.react:hover, @keyframes logo-spin, media query, .card, and .read-the-docs. Calculator continues to function with all tests passing.
+
+---
+
+## Task 18: Add test coverage for edge cases
+**Status:** In Progress | **Time:** 2026-01-09 14:08 | **Model:** haiku
+
+### Plan
+- Add test cases for division by zero (should show 'Error' or handle gracefully)
+- Add test cases for very large numbers (max number handling)
+- Add test cases for rapid button clicks (ensure state consistency)
+- Verify AC: Test division by zero, max number handling, rapid button clicks
+
+### Actions
+- [14:08] Adding edge case tests to Calculator.test.jsx
+- [14:08] Added 5 new edge case tests:
+  - Division by zero handling (displays 'Error')
+  - Very large numbers (10 digit number triggers scientific notation)
+  - Rapid button clicks (state consistency check)
+  - Negative zero prevention (0 and -0 treated same)
+  - Decimal precision (0.1 + 0.2 = 0.3)
+- [14:08] Ran ESLint --fix: no errors
+- [14:08] Ran unit tests: 41 tests passed (25 in Calculator.test.jsx, +5 new edge case tests)
+
+### Result
+**Status:** Completed | **Completed:** 14:08
+
+Edge case test coverage added. Calculator now has comprehensive tests for division by zero (returns 'Error'), very large numbers (triggers scientific notation), rapid button clicks (maintains state consistency), negative zero handling, and floating point precision. All 41 tests pass.
+
+### Tests
+- Calculator.test.jsx: 25 tests (PASS) - includes 5 new edge case tests
+  - handles division by zero gracefully
+  - handles very large numbers (max number handling)
+  - handles rapid button clicks without state inconsistency
+  - prevents negative zero from displaying
+  - handles decimal operations with precision

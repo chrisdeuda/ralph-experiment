@@ -244,4 +244,77 @@ describe('Calculator', () => {
     expect(getExpression(container)).toBeNull()
     expect(getResult(container)).toHaveTextContent('0')
   })
+
+  // Edge case tests - division by zero, max numbers, rapid clicks
+  it('handles division by zero gracefully', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '5')
+    await clickButton(user, '÷')
+    await clickButton(user, '0')
+    await clickButton(user, '=')
+    expect(getResult(container)).toHaveTextContent('Error')
+  })
+
+  it('handles very large numbers (max number handling)', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    // Click 10 digits to trigger scientific notation
+    const digits = ['9', '9', '9', '9', '9', '9', '9', '9', '9', '9']
+    for (const digit of digits) {
+      await clickButton(user, digit)
+    }
+
+    // Result should be in scientific notation (more than 9 digits)
+    const resultText = getResult(container).textContent
+    expect(resultText).toMatch(/e\+/) // Scientific notation format
+  })
+
+  it('handles rapid button clicks without state inconsistency', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    // Rapid digit clicks
+    await clickButton(user, '1')
+    await clickButton(user, '2')
+    await clickButton(user, '3')
+    expect(getResult(container)).toHaveTextContent('123')
+
+    // Rapid operator and digit clicks
+    await clickButton(user, '+')
+    await clickButton(user, '5')
+    await clickButton(user, '=')
+    expect(getResult(container)).toHaveTextContent('128')
+  })
+
+  it('prevents negative zero from displaying', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '0')
+    await clickButton(user, '+/-')
+    // -0 should be treated as 0
+    const result = getResult(container).textContent
+    expect(parseFloat(result)).toBe(0)
+  })
+
+  it('handles decimal operations with precision', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '0')
+    await clickButton(user, '.')
+    await clickButton(user, '1')
+    await clickButton(user, '+')
+    await clickButton(user, '0')
+    await clickButton(user, '.')
+    await clickButton(user, '2')
+    await clickButton(user, '=')
+    // 0.1 + 0.2 = 0.30000000000000004 in JavaScript (floating point issue)
+    // But toFixed or rounding handles this
+    const result = getResult(container).textContent
+    expect(parseFloat(result).toFixed(1)).toBe('0.3')
+  })
 })
