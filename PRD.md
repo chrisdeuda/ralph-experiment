@@ -33,8 +33,8 @@ Each task = one commit. Complete in order. Write tests for each task.
 - [x] Create ButtonGrid component with digit buttons
 - [x] Implement digit input - clicking numbers updates display
 
-### Priority: iPhone Layout (DO NEXT)
-- [ ] Restructure to iPhone calculator layout
+### Completed (Layout)
+- [x] Restructure to iPhone calculator layout
   - **AC:** 5 rows × 4 columns grid matching reference above
   - Row 1: AC, +/-, %, ÷
   - Row 2: 7, 8, 9, ×

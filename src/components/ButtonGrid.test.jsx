@@ -18,14 +18,32 @@ describe('ButtonGrid', () => {
     expect(screen.getByRole('button', { name: '.' })).toBeInTheDocument();
   });
 
-  it('renders exactly 11 buttons (0-9 and decimal)', () => {
+  it('renders operator buttons', () => {
+    render(<ButtonGrid onButtonClick={() => {}} />);
+
+    expect(screen.getByRole('button', { name: '÷' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '×' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '-' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '+' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '=' })).toBeInTheDocument();
+  });
+
+  it('renders utility buttons', () => {
+    render(<ButtonGrid onButtonClick={() => {}} />);
+
+    expect(screen.getByRole('button', { name: 'AC' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '+/-' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '%' })).toBeInTheDocument();
+  });
+
+  it('renders exactly 19 buttons (iPhone calculator layout)', () => {
     render(<ButtonGrid onButtonClick={() => {}} />);
 
     const buttons = screen.getAllByRole('button');
-    expect(buttons).toHaveLength(11);
+    expect(buttons).toHaveLength(19);
   });
 
-  it('calls onButtonClick with correct digit when clicked', async () => {
+  it('calls onButtonClick with correct value when clicked', async () => {
     const user = userEvent.setup();
     const handleClick = vi.fn();
     render(<ButtonGrid onButtonClick={handleClick} />);
@@ -35,5 +53,31 @@ describe('ButtonGrid', () => {
 
     await user.click(screen.getByRole('button', { name: '.' }));
     expect(handleClick).toHaveBeenCalledWith('.');
+
+    await user.click(screen.getByRole('button', { name: '+' }));
+    expect(handleClick).toHaveBeenCalledWith('+');
+
+    await user.click(screen.getByRole('button', { name: 'AC' }));
+    expect(handleClick).toHaveBeenCalledWith('AC');
+  });
+
+  it('applies correct CSS classes to button types', () => {
+    render(<ButtonGrid onButtonClick={() => {}} />);
+
+    // Digit buttons have 'digit' class
+    const digitButton = screen.getByRole('button', { name: '5' });
+    expect(digitButton).toHaveClass('digit');
+
+    // Operator buttons have 'operator' class
+    const operatorButton = screen.getByRole('button', { name: '+' });
+    expect(operatorButton).toHaveClass('operator');
+
+    // Utility buttons have 'utility' class
+    const utilityButton = screen.getByRole('button', { name: 'AC' });
+    expect(utilityButton).toHaveClass('utility');
+
+    // Zero button has 'wide' class
+    const zeroButton = screen.getByRole('button', { name: '0' });
+    expect(zeroButton).toHaveClass('wide');
   });
 });

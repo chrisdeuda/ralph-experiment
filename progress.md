@@ -164,3 +164,46 @@ Digit input implemented in Calculator. Clicking digits updates display - first d
   - handles decimal point input
   - prevents multiple decimal points
   - allows leading decimal point
+
+---
+
+## Task 8: Restructure to iPhone calculator layout
+**Status:** In Progress | **Time:** 2026-01-09 12:58
+
+### Plan
+- Update Button component to accept className prop for styling variants
+- Restructure ButtonGrid to render 5 rows × 4 columns matching iPhone layout
+- Row 1: AC, +/-, %, ÷ (gray utility + orange operator)
+- Row 2: 7, 8, 9, × (digits + orange operator)
+- Row 3: 4, 5, 6, - (digits + orange operator)
+- Row 4: 1, 2, 3, + (digits + orange operator)
+- Row 5: 0 (span 2), ., = (wide zero + decimal + equals)
+- Update CSS for circular buttons, dark theme, proper grid layout
+- Write tests verifying all buttons present and correctly styled
+- Update existing ButtonGrid tests to account for new buttons
+
+### Actions
+- [12:58] Updated Button.jsx to accept className prop for styling variants
+- [12:58] Restructured ButtonGrid.jsx with iPhone 5x4 layout (19 buttons total)
+- [12:59] Row layout: AC/+/-/%/÷ | 789× | 456- | 123+ | 0(wide)/.=/=
+- [12:59] Updated App.css with iPhone dark theme - circular buttons, proper colors
+- [12:59] Digit buttons: dark gray (#333), Operator buttons: orange (#ff9f0a)
+- [12:59] Utility buttons: light gray (#a5a5a5), Zero spans 2 columns
+- [12:59] Updated ButtonGrid.test.jsx with 7 tests for new layout
+- [12:59] Ran ESLint --fix: no errors
+- [12:59] Ran tests: 18 tests passed (4 test files)
+
+### Result
+**Status:** Completed | **Completed:** 12:59
+
+iPhone calculator layout implemented with 5×4 grid. All 19 buttons rendered with correct styling classes (digit, operator, utility, wide). Circular button design with dark theme matching iPhone calculator aesthetic.
+
+### Tests
+- ButtonGrid.test.jsx: 7 tests (PASS)
+  - renders all digit buttons 0-9
+  - renders decimal point button
+  - renders operator buttons
+  - renders utility buttons
+  - renders exactly 19 buttons
+  - calls onButtonClick with correct value when clicked
+  - applies correct CSS classes to button types

@@ -41,27 +41,24 @@
   color: #888;
 }
 
-/* Calculator Styles */
+/* Calculator Styles - iPhone Dark Theme */
 .calculator {
   max-width: 320px;
   margin: 2rem auto;
-  background: #1a1a1a;
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  background: #000;
+  border-radius: 24px;
+  padding: 16px;
 }
 
 .display {
-  background: #2d2d2d;
   color: #fff;
-  font-size: 2.5rem;
+  font-size: 3rem;
+  font-weight: 300;
   text-align: right;
-  padding: 20px;
-  border-radius: 8px;
-  margin-bottom: 16px;
-  min-height: 80px;
+  padding: 20px 16px;
+  min-height: 100px;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: flex-end;
   word-break: break-all;
 }
@@ -69,47 +66,52 @@
 .button-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: 12px;
 }
 
+/* Base button styles - circular */
 .button-grid button {
-  padding: 20px;
-  font-size: 1.5rem;
+  width: 64px;
+  height: 64px;
+  font-size: 1.75rem;
+  font-weight: 400;
   border: none;
-  border-radius: 8px;
-  background: #3d3d3d;
-  color: #fff;
+  border-radius: 50%;
   cursor: pointer;
-  transition: background 0.2s, transform 0.1s;
+  transition: opacity 0.15s;
 }
 
 .button-grid button:hover {
-  background: #4d4d4d;
+  opacity: 0.85;
 }
 
 .button-grid button:active {
-  transform: scale(0.95);
+  opacity: 0.7;
 }
 
+/* Digit buttons - dark gray */
+.button-grid button.digit {
+  background: #333;
+  color: #fff;
+}
+
+/* Operator buttons - orange (right column) */
 .button-grid button.operator {
   background: #ff9f0a;
   color: #fff;
 }
 
-.button-grid button.operator:hover {
-  background: #ffb340;
-}
-
-.button-grid button.clear {
+/* Utility buttons - light gray (top row: AC, +/-, %) */
+.button-grid button.utility {
   background: #a5a5a5;
   color: #000;
 }
 
-.button-grid button.clear:hover {
-  background: #d4d4d4;
-}
-
-.button-grid button.equals {
-  background: #ff9f0a;
-  color: #fff;
+/* Wide zero button - spans 2 columns */
+.button-grid button.wide {
+  width: 100%;
+  grid-column: span 2;
+  border-radius: 32px;
+  text-align: left;
+  padding-left: 24px;
 }
