@@ -1,19 +1,22 @@
 #!/bin/bash
 
-claude --dangerously-skip-permissions "@PRD.md @progress.txt \
-1. Read the PRD and progress file. \
+claude --dangerously-skip-permissions "@PRD.md @progress.md \
+1. Read the PRD and progress.md file. \
 2. Find the next incomplete task (unchecked checkbox). \
-3. BEFORE starting, append to progress.txt: \
+3. BEFORE starting, append to progress.md using this EXACT format: \
    --- \
-   [TIMESTAMP] STARTING: [task description] \
-   Plan: [brief plan of what you will do] \
-4. Implement the task. As you work, append key actions to progress.txt: \
+   ## Task N: [task description] \
+   **Status:** In Progress | **Time:** [YYYY-MM-DD HH:MM] \
+   ### Plan \
+   - [step 1] \
+   - [step 2] \
+4. Implement the task. As you work, add to the ### Actions section: \
+   ### Actions \
    - [action taken] \
    - [file created/modified] \
-   - [command run and result] \
-5. When done, append to progress.txt: \
-   [TIMESTAMP] COMPLETED: [task description] \
-   Result: [what was achieved] \
+5. When done, update progress.md: \
+   - Change Status to: **Status:** Completed \
+   - Add ### Result section with what was achieved \
 6. Mark the task as complete in PRD.md by changing [ ] to [x]. \
 7. Commit all changes with a descriptive message. \
 ONLY DO ONE TASK AT A TIME."
