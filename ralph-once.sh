@@ -11,16 +11,26 @@ claude --dangerously-skip-permissions "@PRD.md @progress.md \
    - [step 1] \
    - [step 2] \
 4. Implement the task AND write tests to verify the acceptance criteria (AC). \
-5. As you work, add to the ### Actions section: \
+5. IMPORTANT - Append-only logging: As you work, APPEND to progress.md (never update/overwrite previous entries): \
    ### Actions \
-   - [action taken] \
-   - [file created/modified] \
+   - [HH:MM] [action taken] \
+   - [HH:MM] [file created/modified] \
+   If something fails or you need to retry: \
+   - [HH:MM] ERROR: [what failed] \
+   - [HH:MM] RETRY: [what you're trying instead] \
+   - [HH:MM] INVESTIGATING: [what you're looking into] \
+   This creates a thought trail showing your problem-solving process. \
 6. Run linting: npm run lint -- --fix \
 7. Run tests: npm test (must pass before completing) \
-8. When done, update progress.md: \
-   - Change Status to: **Status:** Completed \
-   - Add ### Result section with what was achieved \
-   - Add ### Tests section listing tests written and pass/fail status \
+   If tests fail, append: \
+   - [HH:MM] TEST FAILED: [which test, why] \
+   - [HH:MM] FIX ATTEMPT: [what you're changing] \
+8. When done, append to progress.md (don't modify earlier entries): \
+   ### Result \
+   **Status:** Completed | **Completed:** [HH:MM] \
+   [what was achieved] \
+   ### Tests \
+   - [test file]: [N] tests (PASS/FAIL) \
 9. Mark the task as complete in PRD.md by changing [ ] to [x]. \
 10. Commit all changes with a descriptive message. \
 ONLY DO ONE TASK AT A TIME."
