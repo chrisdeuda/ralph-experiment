@@ -66,5 +66,5 @@ RALPH_WORKFLOW='@PRD.md @progress.md \
 11. Commit all changes with a descriptive message. \
 ONLY WORK ON A SINGLE TASK.'
 
-# Completion message for loop detection
-RALPH_COMPLETE_MSG='If all tasks are complete, output exactly: COMPLETE'
+# Completion message for loop detection (unique signal to avoid false matches)
+RALPH_COMPLETE_MSG='If all tasks in PRD are complete (no unchecked boxes remain), output exactly: ALL_TASKS_DONE'

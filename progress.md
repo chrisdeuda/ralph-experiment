@@ -777,3 +777,22 @@ Calculation history with undo feature implemented. State snapshots saved after e
 - ButtonGrid.test.jsx: 9 tests (PASS) - includes undo button test, updated count to 24
 - Display.test.jsx: 8 tests (PASS)
 - Button.test.jsx: 3 tests (PASS)
+
+---
+
+## Task 24: Debug and handle all numeric edge cases
+**Status:** In Progress | **Time:** 2026-01-09 14:30 | **Model:** opus
+
+### Plan
+- Analyze current Calculator reducer for edge case handling gaps
+- Implement Infinity handling (display "Infinity" or "Error")
+- Implement NaN handling (display "Error" when invalid operations occur)
+- Implement -0 handling (convert to "0")
+- Implement floating point precision fix (0.1+0.2 should show 0.3, not 0.30000000000000004)
+- Write comprehensive unit tests for all edge cases
+- Verify AC: Infinity, NaN, -0, floating point errors all handled gracefully
+
+### Actions
+- [14:31] Reading Calculator.jsx and Calculator.test.jsx to analyze current edge case handling
+- [14:31] Identified gaps: Infinity (large calcs), NaN (0÷0), -0 display, floating point (0.1+0.2)
+- [14:31] Creating formatResult helper function to sanitize all numeric edge cases

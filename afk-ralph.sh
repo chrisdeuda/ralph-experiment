@@ -16,14 +16,8 @@ fi
 ITERATIONS=$1
 MODEL_OVERRIDE="${2:-auto}"
 
-# Notification helper (visual banner + audio)
-notify() {
-  local title="$1"
-  local msg="$2"
-  local sound="${3:-Glass}"
-  terminal-notifier -title "$title" -message "$msg" -sound "$sound" 2>/dev/null || true
-  say "$msg" 2>/dev/null || true
-}
+# Load shared utilities
+source "$SCRIPT_DIR/ralph-utils.sh"
 
 echo "=== Ralph AFK Mode ==="
 echo "Iterations: $ITERATIONS"
@@ -50,7 +44,8 @@ for ((i=1; i<=$ITERATIONS; i++)); do
 
   echo "$result"
 
-  if [[ "$result" == *"COMPLETE"* ]]; then
+  # Check for exact "ALL_TASKS_DONE" signal (not partial matches like "Task COMPLETE")
+  if [[ "$result" == *"ALL_TASKS_DONE"* ]]; then
     echo ""
     echo "PRD complete after $i iterations."
     notify "Ralph AFK Complete" "All tasks completed!"

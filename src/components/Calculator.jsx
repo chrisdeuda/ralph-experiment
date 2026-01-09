@@ -38,9 +38,31 @@ const calculate = (first, second, op) => {
     case '+': return first + second
     case '-': return first - second
     case '×': return first * second
-    case '÷': return second !== 0 ? first / second : 'Error'
+    case '÷': return first / second // Handle division edge cases in formatResult
     default: return second
   }
+}
+
+// Helper function to format results and handle edge cases
+const formatResult = (value) => {
+  // Handle string values (like 'Error')
+  if (typeof value === 'string') return value
+
+  // Handle NaN
+  if (Number.isNaN(value)) return 'Error'
+
+  // Handle Infinity
+  if (!Number.isFinite(value)) return 'Error'
+
+  // Handle -0 (convert to 0)
+  if (Object.is(value, -0)) return '0'
+
+  // Handle floating point precision errors
+  // Round to 12 significant digits to avoid floating point artifacts
+  const rounded = parseFloat(value.toPrecision(12))
+
+  // Convert back to string, removing trailing zeros after decimal
+  return String(rounded)
 }
 
 // Reducer function

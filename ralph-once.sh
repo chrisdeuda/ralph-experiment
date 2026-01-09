@@ -5,6 +5,7 @@
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
+source "$SCRIPT_DIR/ralph-utils.sh"
 source "$SCRIPT_DIR/ralph-workflow.sh"
 
 # Allow model override, default to auto-detected
@@ -16,3 +17,5 @@ echo "Model: $MODEL (auto-detected: $RALPH_MODEL)"
 echo "========================="
 
 claude --model "$MODEL" --dangerously-skip-permissions "$RALPH_WORKFLOW"
+
+notify "Ralph Task Done" "Completed: $NEXT_TASK"
