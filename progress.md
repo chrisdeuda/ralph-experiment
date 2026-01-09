@@ -727,3 +727,53 @@ Calculator successfully refactored to use useReducer for state management. All 6
 - ButtonGrid.test.jsx: 8 tests (PASS)
 - Display.test.jsx: 8 tests (PASS)
 - Button.test.jsx: 3 tests (PASS)
+
+---
+
+## Task 23: Architect calculation history with undo feature
+**Status:** In Progress | **Time:** 2026-01-09 14:26 | **Model:** opus
+
+### Plan
+- Analyze current Calculator state and useReducer architecture
+- Design history data structure to store last 10 calculations with full state snapshots
+- Add UNDO and SAVE_HISTORY action types to reducer
+- Implement history stack with max 10 entries
+- Add undo button to ButtonGrid layout
+- Implement undo logic to revert to previous state
+- Write unit tests for history storage and undo functionality
+- Verify AC: Last 10 calculations stored, undo button reverts to previous state
+
+### Actions
+- [14:26] Analyzing current Calculator state and useReducer architecture
+- [14:26] Current state: displayValue, firstOperand, operator, waitingForSecondOperand, expression, memoryValue
+- [14:27] Designing history: Add `history` array to state, store snapshots after each calculation
+- [14:27] Adding UNDO action type to restore previous state from history
+- [14:27] Adding ↩ (undo) button to ButtonGrid as new button
+- [14:28] Updated Calculator.jsx: Added UNDO action, MAX_HISTORY constant, history array in state
+- [14:28] Modified EQUALS action to save state snapshot to history (max 10 entries)
+- [14:28] Added UNDO case in reducer to restore previous state from history
+- [14:28] Added undo button handler in handleButtonClick for '↩'
+- [14:28] Added Ctrl+Z / Cmd+Z keyboard support for undo
+- [14:29] Updated ButtonGrid.jsx: Added ↩ Undo button (wide) - now 24 buttons total
+- [14:29] Writing unit tests for history and undo functionality
+- [14:29] Added 6 undo tests to Calculator.test.jsx
+- [14:29] Added 2 tests to ButtonGrid.test.jsx (undo button presence, 24 button count)
+- [14:29] Ran ESLint --fix: 1 warning (react-hooks exhaustive-deps - acceptable tradeoff)
+- [14:29] Ran unit tests: 61 passed (41 Calculator, 9 ButtonGrid, 8 Display, 3 Button)
+
+### Result
+**Status:** Completed | **Completed:** 14:30
+
+Calculation history with undo feature implemented. State snapshots saved after each calculation (up to 10 entries). Undo button (↩ Undo) added to ButtonGrid and supports keyboard shortcut Ctrl+Z/Cmd+Z. The reducer stores history without the history array itself to prevent infinite nesting. All 61 tests pass.
+
+### Tests
+- Calculator.test.jsx: 41 tests (PASS) - includes 6 new undo tests
+  - undoes last calculation when ↩ Undo button is pressed
+  - undo reverts to previous operand state
+  - does nothing when undo is pressed with no history
+  - supports multiple undo operations
+  - handles keyboard Ctrl+Z for undo
+  - limits history to 10 calculations
+- ButtonGrid.test.jsx: 9 tests (PASS) - includes undo button test, updated count to 24
+- Display.test.jsx: 8 tests (PASS)
+- Button.test.jsx: 3 tests (PASS)

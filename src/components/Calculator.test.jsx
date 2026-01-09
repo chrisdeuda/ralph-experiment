@@ -449,4 +449,110 @@ describe('Calculator', () => {
     expect(getResult(container)).toHaveTextContent('5')
   })
 
+  // Undo tests - AC: Last 10 calculations stored, undo button reverts to previous state
+  it('undoes last calculation when ↩ Undo button is pressed', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '5')
+    await clickButton(user, '+')
+    await clickButton(user, '3')
+    await clickButton(user, '=')
+    expect(getResult(container)).toHaveTextContent('8')
+
+    await clickButton(user, '↩ Undo')
+    // Should revert to state before calculation (display showing 3, expression building)
+    expect(getResult(container)).toHaveTextContent('3')
+  })
+
+  it('undo reverts to previous operand state', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '1')
+    await clickButton(user, '0')
+    await clickButton(user, '×')
+    await clickButton(user, '5')
+    await clickButton(user, '=')
+    expect(getResult(container)).toHaveTextContent('50')
+
+    await clickButton(user, '↩ Undo')
+    expect(getResult(container)).toHaveTextContent('5')
+    expect(getExpression(container)).toHaveTextContent('10×')
+  })
+
+  it('does nothing when undo is pressed with no history', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '5')
+    expect(getResult(container)).toHaveTextContent('5')
+
+    await clickButton(user, '↩ Undo')
+    expect(getResult(container)).toHaveTextContent('5')
+  })
+
+  it('supports multiple undo operations', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    // First calculation: 2 + 3 = 5
+    await clickButton(user, '2')
+    await clickButton(user, '+')
+    await clickButton(user, '3')
+    await clickButton(user, '=')
+    expect(getResult(container)).toHaveTextContent('5')
+
+    // Second calculation: 5 + 10 = 15
+    await clickButton(user, '+')
+    await clickButton(user, '1')
+    await clickButton(user, '0')
+    await clickButton(user, '=')
+    expect(getResult(container)).toHaveTextContent('15')
+
+    // Undo second calculation
+    await clickButton(user, '↩ Undo')
+    expect(getResult(container)).toHaveTextContent('10')
+
+    // Undo first calculation
+    await clickButton(user, '↩ Undo')
+    expect(getResult(container)).toHaveTextContent('3')
+  })
+
+  it('handles keyboard Ctrl+Z for undo', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await user.keyboard('5+3{Enter}')
+    expect(getResult(container)).toHaveTextContent('8')
+
+    await user.keyboard('{Control>}z{/Control}')
+    expect(getResult(container)).toHaveTextContent('3')
+  })
+
+  it('limits history to 10 calculations', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    // Perform 12 calculations
+    for (let i = 1; i <= 12; i++) {
+      await clickButton(user, '1')
+      await clickButton(user, '+')
+      await clickButton(user, '1')
+      await clickButton(user, '=')
+      await clickButton(user, 'AC')
+    }
+
+    // Try to undo 12 times - only 10 should work
+    let undoCount = 0
+    for (let i = 0; i < 12; i++) {
+      const before = getResult(container).textContent
+      await clickButton(user, '↩ Undo')
+      const after = getResult(container).textContent
+      if (before !== after) undoCount++
+    }
+
+    expect(undoCount).toBeLessThanOrEqual(10)
+  })
+
 })

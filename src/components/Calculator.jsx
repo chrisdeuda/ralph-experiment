@@ -14,8 +14,12 @@ const ACTIONS = {
   MEMORY_CLEAR: 'memory_clear',
   MEMORY_RECALL: 'memory_recall',
   MEMORY_ADD: 'memory_add',
-  MEMORY_SUBTRACT: 'memory_subtract'
+  MEMORY_SUBTRACT: 'memory_subtract',
+  UNDO: 'undo'
 }
+
+// Maximum history entries
+const MAX_HISTORY = 10
 
 // Initial state
 const initialState = {
@@ -24,7 +28,8 @@ const initialState = {
   operator: null,
   waitingForSecondOperand: false,
   expression: '',
-  memoryValue: 0
+  memoryValue: 0,
+  history: []
 }
 
 // Helper function for calculations
@@ -98,13 +103,19 @@ function calculatorReducer(state, action) {
       if (state.operator && state.firstOperand !== null) {
         const currentValue = parseFloat(state.displayValue)
         const result = calculate(state.firstOperand, currentValue, state.operator)
+
+        // Save current state to history before computing result (exclude history from snapshot)
+        const { history, ...stateSnapshot } = state
+        const newHistory = [stateSnapshot, ...history].slice(0, MAX_HISTORY)
+
         return {
           ...state,
           displayValue: String(result),
           firstOperand: null,
           operator: null,
           expression: `${state.firstOperand}${state.operator}${state.displayValue}`,
-          waitingForSecondOperand: false
+          waitingForSecondOperand: false,
+          history: newHistory
         }
       }
       return state
@@ -179,6 +190,15 @@ function calculatorReducer(state, action) {
       }
     }
 
+    case ACTIONS.UNDO: {
+      if (state.history.length === 0) return state
+      const [previousState, ...remainingHistory] = state.history
+      return {
+        ...previousState,
+        history: remainingHistory
+      }
+    }
+
     default:
       return state
   }
@@ -206,6 +226,12 @@ function Calculator() {
 
     if (value === 'M-') {
       dispatch({ type: ACTIONS.MEMORY_SUBTRACT })
+      return
+    }
+
+    // Handle undo
+    if (value === '↩ Undo') {
+      dispatch({ type: ACTIONS.UNDO })
       return
     }
 
@@ -309,6 +335,13 @@ function Calculator() {
     if (key === 'Backspace') {
       event.preventDefault()
       dispatch({ type: ACTIONS.BACKSPACE })
+      return
+    }
+
+    // Ctrl+Z for undo
+    if (key === 'z' && (event.ctrlKey || event.metaKey)) {
+      event.preventDefault()
+      dispatch({ type: ACTIONS.UNDO })
       return
     }
   }

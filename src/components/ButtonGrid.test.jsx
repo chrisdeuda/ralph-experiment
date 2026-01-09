@@ -45,11 +45,17 @@ describe('ButtonGrid', () => {
     expect(screen.getByRole('button', { name: 'M-' })).toBeInTheDocument();
   });
 
-  it('renders exactly 23 buttons (iPhone calculator layout with memory)', () => {
+  it('renders undo button', () => {
+    render(<ButtonGrid onButtonClick={() => {}} />);
+
+    expect(screen.getByRole('button', { name: '↩ Undo' })).toBeInTheDocument();
+  });
+
+  it('renders exactly 24 buttons (iPhone calculator layout with memory and undo)', () => {
     render(<ButtonGrid onButtonClick={() => {}} />);
 
     const buttons = screen.getAllByRole('button');
-    expect(buttons).toHaveLength(23);
+    expect(buttons).toHaveLength(24);
   });
 
   it('calls onButtonClick with correct value when clicked', async () => {

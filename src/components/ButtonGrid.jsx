@@ -1,7 +1,7 @@
 import Button from './Button';
 
 function ButtonGrid({ onButtonClick }) {
-  // iPhone calculator layout with memory buttons: 6 rows × 4 columns
+  // iPhone calculator layout with memory and undo buttons: 6 rows × 4 columns
   const buttons = [
     // Row 0: Memory functions
     { label: 'MC', type: 'utility' },
@@ -13,6 +13,8 @@ function ButtonGrid({ onButtonClick }) {
     { label: '⌫', type: 'utility' },
     { label: '%', type: 'utility' },
     { label: '÷', type: 'operator' },
+    // Row 2: Undo (spans all 4 columns visually but rendered as single wide button)
+    { label: '↩ Undo', type: 'utility', wide: true },
     // Row 2: 7, 8, 9, multiply
     { label: '7', type: 'digit' },
     { label: '8', type: 'digit' },
