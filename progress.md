@@ -497,3 +497,26 @@ Display overflow handling implemented. Numbers with more than 9 digits are now f
   - handles long decimal numbers with scientific notation
   - keeps numbers with 9 or fewer digits as normal
   - renders expression above result
+
+---
+
+## Task 17: Clean up unused CSS classes
+**Status:** In Progress | **Time:** 2026-01-09 14:06 | **Model:** haiku
+
+### Plan
+- Identify unused CSS classes from Vite template (.logo, .card, .read-the-docs, etc.)
+- Remove orphaned styles and animations
+- Run lint check to verify cleanup
+- Verify AC: Remove any orphaned styles, run lint check
+
+### Actions
+- [14:06] Reading App.css to identify unused classes
+- [14:07] Removing unused Vite template styles (.logo, .card, .read-the-docs, @keyframes logo-spin)
+- [14:07] Removed 40 lines of orphaned CSS from Vite template
+- [14:07] Ran ESLint --fix: no errors
+- [14:07] Ran unit tests: 36 tests passed (all files)
+
+### Result
+**Status:** Completed | **Completed:** 14:07
+
+Unused CSS classes removed from App.css. Deleted all orphaned styles from Vite template including .logo, .logo:hover, .logo.react:hover, @keyframes logo-spin, media query, .card, and .read-the-docs. Calculator continues to function with all tests passing.

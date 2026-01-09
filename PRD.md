@@ -78,7 +78,7 @@ These tasks are designed to exercise all three model tiers (haiku/sonnet/opus).
 #### Simple Tasks (→ Haiku)
 - [x] Fix display overflow for long numbers
   - **AC:** Numbers > 9 digits show scientific notation or truncate gracefully
-- [ ] Clean up unused CSS classes
+- [x] Clean up unused CSS classes
   - **AC:** Remove any orphaned styles, run lint check
 - [ ] Add test coverage for edge cases
   - **AC:** Test division by zero, max number handling, rapid button clicks
