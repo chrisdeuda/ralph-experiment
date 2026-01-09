@@ -28,6 +28,15 @@ function Calculator() {
       return
     }
 
+    // Handle +/- (toggle sign)
+    if (value === '+/-') {
+      setDisplayValue((prev) => {
+        const num = parseFloat(prev)
+        return String(num * -1)
+      })
+      return
+    }
+
     // Handle operators
     if (['+', '-', '×', '÷'].includes(value)) {
       const currentValue = parseFloat(displayValue)

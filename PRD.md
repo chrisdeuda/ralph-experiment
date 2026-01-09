@@ -64,7 +64,7 @@ Each task = one commit. Complete in order. Write tests for each task.
   - **AC:** Pressing = shows computed result
 - [x] Add AC (All Clear) button to reset
   - **AC:** AC resets display to '0'
-- [ ] Add +/- button to toggle sign
+- [x] Add +/- button to toggle sign
   - **AC:** Pressing +/- toggles positive/negative
 - [ ] Add % button for percentage
   - **AC:** 50% = 0.5

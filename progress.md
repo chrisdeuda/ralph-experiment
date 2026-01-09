@@ -363,3 +363,33 @@ AC (All Clear) button functionality implemented. Pressing AC resets display to '
   - resets display to 0 when AC is pressed
   - resets calculator state after operation when AC is pressed
 - e2e/calculator.spec.js: 3 tests (PASS)
+
+---
+
+## Task 13: Add +/- button to toggle sign
+**Status:** In Progress | **Time:** 2026-01-09 13:37 | **Model:** sonnet
+
+### Plan
+- +/- button already exists in ButtonGrid (from iPhone layout)
+- Add toggle sign logic to Calculator component when +/- button is pressed
+- Toggle displayValue between positive and negative (multiply by -1)
+- Write unit tests to verify +/- toggles positive/negative
+- Verify AC acceptance criteria met
+
+### Actions
+- [13:37] Updated Calculator.jsx with +/- toggle sign handler (lines 31-38)
+- [13:37] Added 2 unit tests for +/- button behavior to Calculator.test.jsx
+- [13:37] Ran ESLint --fix: no errors
+- [13:39] Ran unit tests: 27 tests passed (15 in Calculator.test.jsx, +2 new +/- tests)
+- [13:39] Ran e2e tests: 3 tests passed
+
+### Result
+**Status:** Completed | **Completed:** 13:39
+
++/- (toggle sign) button functionality implemented. Pressing +/- toggles the current display value between positive and negative by multiplying by -1. The button was already present in the iPhone layout; the handler logic and tests were added.
+
+### Tests
+- Calculator.test.jsx: 15 tests (PASS) - includes 2 new +/- button tests
+  - toggles positive number to negative when +/- is pressed
+  - toggles negative number to positive when +/- is pressed
+- e2e/calculator.spec.js: 3 tests (PASS)

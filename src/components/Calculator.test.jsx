@@ -94,6 +94,28 @@ describe('Calculator', () => {
     expect(getDisplay(container)).toHaveTextContent('4')
   })
 
+  // +/- button tests
+  it('toggles positive number to negative when +/- is pressed', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '5')
+    expect(getDisplay(container)).toHaveTextContent('5')
+    await clickButton(user, '+/-')
+    expect(getDisplay(container)).toHaveTextContent('-5')
+  })
+
+  it('toggles negative number to positive when +/- is pressed', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '8')
+    await clickButton(user, '+/-')
+    expect(getDisplay(container)).toHaveTextContent('-8')
+    await clickButton(user, '+/-')
+    expect(getDisplay(container)).toHaveTextContent('8')
+  })
+
   // Operation tests per AC: 2+3=5, 5-3=2, 4×3=12, 8÷2=4
   it('performs addition: 2+3=5', async () => {
     const user = userEvent.setup()
