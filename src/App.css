@@ -40,3 +40,76 @@
 .read-the-docs {
   color: #888;
 }
+
+/* Calculator Styles */
+.calculator {
+  max-width: 320px;
+  margin: 2rem auto;
+  background: #1a1a1a;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.display {
+  background: #2d2d2d;
+  color: #fff;
+  font-size: 2.5rem;
+  text-align: right;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  word-break: break-all;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.button-grid button {
+  padding: 20px;
+  font-size: 1.5rem;
+  border: none;
+  border-radius: 8px;
+  background: #3d3d3d;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.button-grid button:hover {
+  background: #4d4d4d;
+}
+
+.button-grid button:active {
+  transform: scale(0.95);
+}
+
+.button-grid button.operator {
+  background: #ff9f0a;
+  color: #fff;
+}
+
+.button-grid button.operator:hover {
+  background: #ffb340;
+}
+
+.button-grid button.clear {
+  background: #a5a5a5;
+  color: #000;
+}
+
+.button-grid button.clear:hover {
+  background: #d4d4d4;
+}
+
+.button-grid button.equals {
+  background: #ff9f0a;
+  color: #fff;
+}
