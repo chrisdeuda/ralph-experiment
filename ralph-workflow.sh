@@ -2,13 +2,40 @@
 # Shared workflow prompt for Ralph automation scripts
 # Used by: ralph-once.sh, afk-ralph.sh
 
+# Model selection based on task keywords
+detect_model() {
+  local task="$1"
+
+  # Simple tasks → Haiku (cheapest)
+  if echo "$task" | grep -qiE "lint|test|fix|style|docs|mark|clean|format|reset|clear"; then
+    echo "haiku"
+  # Complex tasks → Opus (most capable)
+  elif echo "$task" | grep -qiE "debug|architect|refactor.*complex|multi-file|restructure"; then
+    echo "opus"
+  # Default medium tasks → Sonnet
+  else
+    echo "sonnet"
+  fi
+}
+
+# Get next incomplete task from PRD
+get_next_task() {
+  grep -m1 "^\- \[ \]" PRD.md 2>/dev/null | sed 's/- \[ \] //' || echo ""
+}
+
+# Export for scripts
+NEXT_TASK=$(get_next_task)
+RALPH_MODEL=$(detect_model "$NEXT_TASK")
+export NEXT_TASK RALPH_MODEL
+
+# Main workflow prompt
 RALPH_WORKFLOW='@PRD.md @progress.md \
 1. Read the PRD and progress.md file. \
 2. Find the next incomplete task (unchecked checkbox). \
 3. BEFORE starting, append to progress.md using this EXACT format: \
    --- \
    ## Task N: [task description] \
-   **Status:** In Progress | **Time:** [YYYY-MM-DD HH:MM] \
+   **Status:** In Progress | **Time:** [YYYY-MM-DD HH:MM] | **Model:** '"$RALPH_MODEL"' \
    ### Plan \
    - [step 1] \
    - [step 2] \
