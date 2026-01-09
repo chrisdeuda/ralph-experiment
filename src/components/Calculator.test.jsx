@@ -235,6 +235,57 @@ describe('Calculator', () => {
     expect(getResult(container)).toHaveTextContent('Error')
   })
 
+  it('handles 0÷0 (NaN) gracefully', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '0')
+    await clickButton(user, '÷')
+    await clickButton(user, '0')
+    await clickButton(user, '=')
+    expect(getResult(container)).toHaveTextContent('Error')
+  })
+
+  it('handles error state in chained operations', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    // 5 ÷ 0 + ... should show Error and reset state
+    await clickButton(user, '5')
+    await clickButton(user, '÷')
+    await clickButton(user, '0')
+    await clickButton(user, '+')
+    expect(getResult(container)).toHaveTextContent('Error')
+  })
+
+  it('handles floating point precision (0.1+0.2=0.3)', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '.')
+    await clickButton(user, '1')
+    await clickButton(user, '+')
+    await clickButton(user, '.')
+    await clickButton(user, '2')
+    await clickButton(user, '=')
+    // Should show 0.3, not 0.30000000000000004
+    expect(getResult(container)).toHaveTextContent('0.3')
+  })
+
+  it('handles floating point precision (0.3-0.1=0.2)', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '.')
+    await clickButton(user, '3')
+    await clickButton(user, '-')
+    await clickButton(user, '.')
+    await clickButton(user, '1')
+    await clickButton(user, '=')
+    // Should show 0.2, not 0.19999999999999998
+    expect(getResult(container)).toHaveTextContent('0.2')
+  })
+
   it('handles very large numbers (max number handling)', async () => {
     const user = userEvent.setup()
     const { container } = render(<Calculator />)

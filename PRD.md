@@ -96,7 +96,7 @@ These tasks are designed to exercise all three model tiers (haiku/sonnet/opus).
   - **AC:** All existing tests pass, cleaner state logic, actions clearly defined
 - [x] Architect calculation history with undo feature
   - **AC:** Last 10 calculations stored, undo button reverts to previous state
-- [ ] Debug and handle all numeric edge cases
+- [x] Debug and handle all numeric edge cases
   - **AC:** Infinity, NaN, -0, floating point errors (0.1+0.2) all handled gracefully
 
 ## Tech Stack

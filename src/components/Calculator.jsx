@@ -104,12 +104,13 @@ function calculatorReducer(state, action) {
         }
       } else if (state.operator) {
         const result = calculate(state.firstOperand, currentValue, state.operator)
+        const formattedResult = formatResult(result)
         return {
           ...state,
-          displayValue: String(result),
-          firstOperand: result,
-          operator,
-          expression: `${result}${operator}`,
+          displayValue: formattedResult,
+          firstOperand: formattedResult === 'Error' ? null : result,
+          operator: formattedResult === 'Error' ? null : operator,
+          expression: formattedResult === 'Error' ? '' : `${result}${operator}`,
           waitingForSecondOperand: true
         }
       }
@@ -125,6 +126,7 @@ function calculatorReducer(state, action) {
       if (state.operator && state.firstOperand !== null) {
         const currentValue = parseFloat(state.displayValue)
         const result = calculate(state.firstOperand, currentValue, state.operator)
+        const formattedResult = formatResult(result)
 
         // Save current state to history before computing result (exclude history from snapshot)
         const { history, ...stateSnapshot } = state
@@ -132,7 +134,7 @@ function calculatorReducer(state, action) {
 
         return {
           ...state,
-          displayValue: String(result),
+          displayValue: formattedResult,
           firstOperand: null,
           operator: null,
           expression: `${state.firstOperand}${state.operator}${state.displayValue}`,
