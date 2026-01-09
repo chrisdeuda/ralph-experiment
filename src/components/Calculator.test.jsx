@@ -65,6 +65,35 @@ describe('Calculator', () => {
     expect(getDisplay(container)).toHaveTextContent('0.5')
   })
 
+  // AC button tests
+  it('resets display to 0 when AC is pressed', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '5')
+    expect(getDisplay(container)).toHaveTextContent('5')
+    await clickButton(user, 'AC')
+    expect(getDisplay(container)).toHaveTextContent('0')
+  })
+
+  it('resets calculator state after operation when AC is pressed', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '5')
+    await clickButton(user, '+')
+    await clickButton(user, '3')
+    expect(getDisplay(container)).toHaveTextContent('3')
+    await clickButton(user, 'AC')
+    expect(getDisplay(container)).toHaveTextContent('0')
+    // Verify we can start a new calculation from fresh state
+    await clickButton(user, '2')
+    await clickButton(user, '+')
+    await clickButton(user, '2')
+    await clickButton(user, '=')
+    expect(getDisplay(container)).toHaveTextContent('4')
+  })
+
   // Operation tests per AC: 2+3=5, 5-3=2, 4×3=12, 8÷2=4
   it('performs addition: 2+3=5', async () => {
     const user = userEvent.setup()

@@ -19,6 +19,15 @@ function Calculator() {
   }
 
   const handleButtonClick = (value) => {
+    // Handle AC (All Clear)
+    if (value === 'AC') {
+      setDisplayValue('0')
+      setFirstOperand(null)
+      setOperator(null)
+      setWaitingForSecondOperand(false)
+      return
+    }
+
     // Handle operators
     if (['+', '-', '×', '÷'].includes(value)) {
       const currentValue = parseFloat(displayValue)

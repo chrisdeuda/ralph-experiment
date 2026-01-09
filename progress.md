@@ -333,3 +333,33 @@ Equals button was already implemented as part of Task 10 (operations). The butto
 ### Tests
 - Calculator.test.jsx: 11 tests (PASS) - equals button tested via operation tests
 - e2e/calculator.spec.js: 3 tests (PASS) - includes 2+3=5 calculation test
+
+---
+
+## Task 12: Add AC (All Clear) button to reset
+**Status:** In Progress | **Time:** 2026-01-09 13:35 | **Model:** haiku
+
+### Plan
+- AC button already exists in ButtonGrid (from iPhone layout)
+- Add reset logic to Calculator component when AC button is pressed
+- Reset displayValue to '0', clear firstOperand and operator state
+- Write unit tests to verify AC resets display to '0'
+- Verify AC acceptance criteria met
+
+### Actions
+- [13:35] Updated Calculator.jsx with AC button handler to reset all state
+- [13:35] Added 2 unit tests for AC button behavior to Calculator.test.jsx
+- [13:36] Ran ESLint --fix: no errors
+- [13:36] Ran unit tests: 25 tests passed (13 in Calculator.test.jsx, +2 new AC tests)
+- [13:36] Ran e2e tests: 3 tests passed
+
+### Result
+**Status:** Completed | **Completed:** 13:36
+
+AC (All Clear) button functionality implemented. Pressing AC resets display to '0' and clears all calculator state (firstOperand, operator, waitingForSecondOperand), allowing fresh calculations to begin.
+
+### Tests
+- Calculator.test.jsx: 13 tests (PASS) - includes 2 new AC button tests
+  - resets display to 0 when AC is pressed
+  - resets calculator state after operation when AC is pressed
+- e2e/calculator.spec.js: 3 tests (PASS)

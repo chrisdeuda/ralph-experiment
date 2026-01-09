@@ -62,7 +62,7 @@ Each task = one commit. Complete in order. Write tests for each task.
   - **AC:** 2+3=5, 5-3=2, 4×3=12, 8÷2=4
 - [x] Add equals button to calculate result
   - **AC:** Pressing = shows computed result
-- [ ] Add AC (All Clear) button to reset
+- [x] Add AC (All Clear) button to reset
   - **AC:** AC resets display to '0'
 - [ ] Add +/- button to toggle sign
   - **AC:** Pressing +/- toggles positive/negative
