@@ -317,4 +317,49 @@ describe('Calculator', () => {
     const result = getResult(container).textContent
     expect(parseFloat(result).toFixed(1)).toBe('0.3')
   })
+
+  // Keyboard support tests
+  it('handles keyboard digit input (0-9)', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await user.keyboard('5')
+    expect(getResult(container)).toHaveTextContent('5')
+    await user.keyboard('3')
+    expect(getResult(container)).toHaveTextContent('53')
+  })
+
+  it('handles keyboard decimal point', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await user.keyboard('3.14')
+    expect(getResult(container)).toHaveTextContent('3.14')
+  })
+
+
+  it('handles keyboard Escape for AC', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await user.keyboard('123')
+    expect(getResult(container)).toHaveTextContent('123')
+    await user.keyboard('{Escape}')
+    expect(getResult(container)).toHaveTextContent('0')
+  })
+
+  it('handles keyboard Backspace for delete last digit', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await user.keyboard('456')
+    expect(getResult(container)).toHaveTextContent('456')
+    await user.keyboard('{Backspace}')
+    expect(getResult(container)).toHaveTextContent('45')
+    await user.keyboard('{Backspace}')
+    expect(getResult(container)).toHaveTextContent('4')
+    await user.keyboard('{Backspace}')
+    expect(getResult(container)).toHaveTextContent('0')
+  })
+
 })

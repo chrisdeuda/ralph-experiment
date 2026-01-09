@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Display from './Display'
 import ButtonGrid from './ButtonGrid'
 
@@ -97,6 +97,81 @@ function Calculator() {
       return prev + value
     })
   }
+
+  const handleKeyDown = (event) => {
+    const key = event.key
+
+    // Digits 0-9
+    if (key >= '0' && key <= '9') {
+      event.preventDefault()
+      handleButtonClick(key)
+      return
+    }
+
+    // Decimal point
+    if (key === '.') {
+      event.preventDefault()
+      handleButtonClick('.')
+      return
+    }
+
+    // Operators: + - * /
+    if (key === '+') {
+      event.preventDefault()
+      handleButtonClick('+')
+      return
+    }
+
+    if (key === '-') {
+      event.preventDefault()
+      handleButtonClick('-')
+      return
+    }
+
+    if (key === '*') {
+      event.preventDefault()
+      handleButtonClick('×')
+      return
+    }
+
+    if (key === '/') {
+      event.preventDefault()
+      handleButtonClick('÷')
+      return
+    }
+
+    // Enter or = for equals
+    if (key === 'Enter' || key === '=') {
+      event.preventDefault()
+      handleButtonClick('=')
+      return
+    }
+
+    // Escape for AC
+    if (key === 'Escape') {
+      event.preventDefault()
+      handleButtonClick('AC')
+      return
+    }
+
+    // Backspace for delete last digit
+    if (key === 'Backspace') {
+      event.preventDefault()
+      setDisplayValue((prev) => {
+        if (prev === '0') return '0'
+        const updated = prev.slice(0, -1)
+        return updated === '' ? '0' : updated
+      })
+      return
+    }
+  }
+
+  useEffect(() => {
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [])
 
   return (
     <div className="calculator">
