@@ -257,3 +257,49 @@ Playwright e2e testing infrastructure set up. Tests run against dedicated port 5
   - renders with display showing 0
   - clicking digits updates display
   - basic calculation works (skipped - pending operations feature)
+
+---
+
+## Task 10: Implement all operations (+, -, ×, ÷)
+**Status:** In Progress | **Time:** 2026-01-09 13:17
+
+### Plan
+- Add state for firstOperand and currentOperator in Calculator component
+- Create handleOperator function to store first operand and selected operator
+- Create handleEquals function to calculate result based on stored operator
+- Update handleButtonClick to route operator buttons to handleOperator
+- Write unit tests for all operations: 2+3=5, 5-3=2, 4×3=12, 8÷2=4
+- Update e2e test to enable the skipped calculation test
+
+### Actions
+- [13:17] Updated Calculator.jsx with state: firstOperand, operator, waitingForSecondOperand
+- [13:17] Added calculate() function for +, -, ×, ÷ operations
+- [13:17] Updated handleButtonClick to handle operators and equals
+- [13:17] Added 5 unit tests to Calculator.test.jsx (addition, subtraction, multiplication, division, chained operations)
+- [13:18] Ran ESLint --fix: no errors
+- [13:18] Ran unit tests: 23 tests passed (4 test files)
+- [13:18] Enabled e2e test for basic calculation (removed skip)
+- [13:18] Ran e2e tests: 3 tests passed
+
+### Result
+**Status:** Completed | **Completed:** 13:18
+
+All four arithmetic operations implemented (+, -, ×, ÷). Calculator correctly evaluates 2+3=5, 5-3=2, 4×3=12, 8÷2=4. Chained operations also work (2+3+4=9).
+
+### Tests
+- Calculator.test.jsx: 11 tests (PASS)
+  - displays initial value of 0
+  - displays clicked digit replacing initial 0
+  - appends digits when clicking multiple numbers
+  - handles decimal point input
+  - prevents multiple decimal points
+  - allows leading decimal point
+  - performs addition: 2+3=5
+  - performs subtraction: 5-3=2
+  - performs multiplication: 4×3=12
+  - performs division: 8÷2=4
+  - handles chained operations: 2+3+4=9
+- e2e/calculator.spec.js: 3 tests (PASS)
+  - renders with display showing 0
+  - clicking digits updates display
+  - basic calculation works (2+3=5)

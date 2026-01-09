@@ -18,8 +18,7 @@ test.describe('Calculator E2E Tests', () => {
     await expect(page.locator('.display')).toHaveText('53');
   });
 
-  // Skip until operations are implemented (tracked in PRD "Remaining Features")
-  test.skip('basic calculation works (2+3=5)', async ({ page }) => {
+  test('basic calculation works (2+3=5)', async ({ page }) => {
     await page.getByRole('button', { name: '2' }).click();
     await page.getByRole('button', { name: '+', exact: true }).click();
     await page.getByRole('button', { name: '3' }).click();

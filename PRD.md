@@ -58,7 +58,7 @@ Each task = one commit. Complete in order. Write tests for each task.
   - Tests run against dev server (localhost:5173)
 
 ### Remaining Features
-- [ ] Implement all operations (+, -, ×, ÷)
+- [x] Implement all operations (+, -, ×, ÷)
   - **AC:** 2+3=5, 5-3=2, 4×3=12, 8÷2=4
 - [ ] Add equals button to calculate result
   - **AC:** Pressing = shows computed result

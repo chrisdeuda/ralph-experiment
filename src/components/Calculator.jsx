@@ -4,9 +4,59 @@ import ButtonGrid from './ButtonGrid'
 
 function Calculator() {
   const [displayValue, setDisplayValue] = useState('0')
+  const [firstOperand, setFirstOperand] = useState(null)
+  const [operator, setOperator] = useState(null)
+  const [waitingForSecondOperand, setWaitingForSecondOperand] = useState(false)
+
+  const calculate = (first, second, op) => {
+    switch (op) {
+      case '+': return first + second
+      case '-': return first - second
+      case '×': return first * second
+      case '÷': return second !== 0 ? first / second : 'Error'
+      default: return second
+    }
+  }
 
   const handleButtonClick = (value) => {
+    // Handle operators
+    if (['+', '-', '×', '÷'].includes(value)) {
+      const currentValue = parseFloat(displayValue)
+
+      if (firstOperand === null) {
+        setFirstOperand(currentValue)
+      } else if (operator) {
+        const result = calculate(firstOperand, currentValue, operator)
+        setDisplayValue(String(result))
+        setFirstOperand(result)
+      }
+
+      setOperator(value)
+      setWaitingForSecondOperand(true)
+      return
+    }
+
+    // Handle equals
+    if (value === '=') {
+      if (operator && firstOperand !== null) {
+        const currentValue = parseFloat(displayValue)
+        const result = calculate(firstOperand, currentValue, operator)
+        setDisplayValue(String(result))
+        setFirstOperand(null)
+        setOperator(null)
+        setWaitingForSecondOperand(false)
+      }
+      return
+    }
+
+    // Handle digit/decimal input
     setDisplayValue((prev) => {
+      if (waitingForSecondOperand) {
+        setWaitingForSecondOperand(false)
+        if (value === '.') return '0.'
+        return value
+      }
+
       if (value === '.') {
         if (prev.includes('.')) return prev
         return prev + '.'

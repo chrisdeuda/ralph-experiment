@@ -64,4 +64,63 @@ describe('Calculator', () => {
     await clickButton(user, '5')
     expect(getDisplay(container)).toHaveTextContent('0.5')
   })
+
+  // Operation tests per AC: 2+3=5, 5-3=2, 4×3=12, 8÷2=4
+  it('performs addition: 2+3=5', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '2')
+    await clickButton(user, '+')
+    await clickButton(user, '3')
+    await clickButton(user, '=')
+    expect(getDisplay(container)).toHaveTextContent('5')
+  })
+
+  it('performs subtraction: 5-3=2', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '5')
+    await clickButton(user, '-')
+    await clickButton(user, '3')
+    await clickButton(user, '=')
+    expect(getDisplay(container)).toHaveTextContent('2')
+  })
+
+  it('performs multiplication: 4×3=12', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '4')
+    await clickButton(user, '×')
+    await clickButton(user, '3')
+    await clickButton(user, '=')
+    expect(getDisplay(container)).toHaveTextContent('12')
+  })
+
+  it('performs division: 8÷2=4', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '8')
+    await clickButton(user, '÷')
+    await clickButton(user, '2')
+    await clickButton(user, '=')
+    expect(getDisplay(container)).toHaveTextContent('4')
+  })
+
+  it('handles chained operations: 2+3+4=9', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Calculator />)
+
+    await clickButton(user, '2')
+    await clickButton(user, '+')
+    await clickButton(user, '3')
+    await clickButton(user, '+')
+    expect(getDisplay(container)).toHaveTextContent('5')
+    await clickButton(user, '4')
+    await clickButton(user, '=')
+    expect(getDisplay(container)).toHaveTextContent('9')
+  })
 })
