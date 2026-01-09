@@ -1,11 +1,12 @@
 import { useState } from 'react'
+import Display from './Display'
 
 function Calculator() {
-  const [displayValue, setDisplayValue] = useState('0')
+  const [displayValue, _setDisplayValue] = useState('0')
 
   return (
     <div className="calculator">
-      <div className="display">{displayValue}</div>
+      <Display value={displayValue} />
     </div>
   )
 }
