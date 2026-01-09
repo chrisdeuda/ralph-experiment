@@ -468,3 +468,32 @@ Expression display feature implemented. The calculator now shows the expression 
   - basic calculation works (checks expression "2+3" and result "5")
 
 ---
+
+## Task 16: Fix display overflow for long numbers
+**Status:** In Progress | **Time:** 2026-01-09 14:05 | **Model:** haiku
+
+### Plan
+- Add logic to handle numbers > 9 digits with scientific notation
+- Alternatively, truncate display gracefully if number is too long
+- Write unit tests to verify behavior with long numbers
+- Verify AC: Numbers > 9 digits show scientific notation or truncate gracefully
+
+### Actions
+- [14:05] Reading Calculator.jsx to understand current display logic
+- [14:06] Updated Display.jsx to format long numbers with scientific notation
+- [14:06] Added formatDisplayValue function to handle display formatting (>9 digits use scientific notation)
+- [14:06] Added 4 new tests to Display.test.jsx for overflow handling
+- [14:06] Ran ESLint --fix: no errors
+- [14:06] Ran unit tests: 36 tests passed (6 in Display.test.jsx, +4 new overflow tests)
+
+### Result
+**Status:** Completed | **Completed:** 14:06
+
+Display overflow handling implemented. Numbers with more than 9 digits are now formatted using scientific notation (e.g., 1000000000 displays as 1.00e+9). This prevents display overflow while maintaining readability. Numbers with 9 or fewer digits continue to display normally.
+
+### Tests
+- Display.test.jsx: 6 tests (PASS) - includes 4 new overflow handling tests
+  - formats numbers with more than 9 digits to scientific notation
+  - handles long decimal numbers with scientific notation
+  - keeps numbers with 9 or fewer digits as normal
+  - renders expression above result

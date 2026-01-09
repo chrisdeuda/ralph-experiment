@@ -12,4 +12,30 @@ describe('Display', () => {
     render(<Display value="0" />)
     expect(screen.getByText('0')).toBeInTheDocument()
   })
+
+  it('formats numbers with more than 9 digits to scientific notation', () => {
+    render(<Display value="1000000000" />)
+    const result = screen.getByText(/e\+/)
+    expect(result).toBeInTheDocument()
+    expect(result.textContent).toMatch(/1\.00e\+9/)
+  })
+
+  it('handles long decimal numbers with scientific notation', () => {
+    render(<Display value="999999999.99" />)
+    const result = screen.getByText(/e\+/)
+    expect(result).toBeInTheDocument()
+  })
+
+  it('keeps numbers with 9 or fewer digits as normal', () => {
+    render(<Display value="123456789" />)
+    expect(screen.getByText('123456789')).toBeInTheDocument()
+  })
+
+  it('renders expression above result', () => {
+    const { container } = render(<Display value="5" expression="2+3" />)
+    const expression = container.querySelector('.expression')
+    const result = container.querySelector('.result')
+    expect(expression.textContent).toBe('2+3')
+    expect(result.textContent).toBe('5')
+  })
 })

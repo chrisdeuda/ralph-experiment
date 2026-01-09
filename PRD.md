@@ -76,7 +76,7 @@ Each task = one commit. Complete in order. Write tests for each task.
 These tasks are designed to exercise all three model tiers (haiku/sonnet/opus).
 
 #### Simple Tasks (→ Haiku)
-- [ ] Fix display overflow for long numbers
+- [x] Fix display overflow for long numbers
   - **AC:** Numbers > 9 digits show scientific notation or truncate gracefully
 - [ ] Clean up unused CSS classes
   - **AC:** Remove any orphaned styles, run lint check
