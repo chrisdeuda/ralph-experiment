@@ -686,3 +686,44 @@ Memory functions implemented matching iPhone calculator behavior. All four memor
 - Display.test.jsx: 8 tests (PASS) - includes 2 new memory indicator tests
   - shows memory indicator when hasMemory is true
   - does not show memory indicator when hasMemory is false
+
+---
+
+## Task 22: Refactor Calculator to use useReducer for state management
+**Status:** In Progress | **Time:** 2026-01-09 14:23 | **Model:** sonnet
+
+### Plan
+- Analyze current Calculator state (displayValue, firstOperand, operator, waitingForSecondOperand, expression, memoryValue)
+- Design reducer with clear action types (DIGIT_INPUT, OPERATOR_PRESS, EQUALS, CLEAR, etc.)
+- Create initial state object
+- Implement reducer function with all calculator operations
+- Refactor Calculator component to use useReducer instead of useState
+- Ensure all 54 existing tests continue to pass
+- Verify AC: All existing tests pass, cleaner state logic, actions clearly defined
+
+### Actions
+- [14:23] Reading Calculator.jsx to analyze current state structure
+- [14:23] Identified 6 state values: displayValue, firstOperand, operator, waitingForSecondOperand, expression, memoryValue
+- [14:23] Designing reducer with action types for all calculator operations
+- [14:23] Refactoring Calculator.jsx to use useReducer
+- [14:24] Created ACTIONS constant with 11 action types
+- [14:24] Created initialState object with all 6 state values
+- [14:24] Implemented calculatorReducer function with all actions
+- [14:24] Refactored Calculator component to use useReducer hook
+- [14:24] Replaced all useState calls with single useReducer call
+- [14:24] Updated all handlers to dispatch actions instead of setState
+- [14:24] Running ESLint --fix
+- [14:24] Lint: 1 warning (react-hooks exhaustive-deps - acceptable tradeoff for clean implementation)
+- [14:24] Running unit tests
+- [14:25] Unit tests: 54 passed (all test files pass)
+
+### Result
+**Status:** Completed | **Completed:** 14:25
+
+Calculator successfully refactored to use useReducer for state management. All 6 state values (displayValue, firstOperand, operator, waitingForSecondOperand, expression, memoryValue) now managed through a single reducer function with 11 clearly defined action types (DIGIT_INPUT, OPERATOR_PRESS, EQUALS, CLEAR, BACKSPACE, TOGGLE_SIGN, PERCENTAGE, MEMORY_CLEAR, MEMORY_RECALL, MEMORY_ADD, MEMORY_SUBTRACT). State logic is now centralized in the calculatorReducer function, making state transitions predictable and testable. All 54 existing tests pass without modification.
+
+### Tests
+- Calculator.test.jsx: 35 tests (PASS) - all tests pass with useReducer refactor
+- ButtonGrid.test.jsx: 8 tests (PASS)
+- Display.test.jsx: 8 tests (PASS)
+- Button.test.jsx: 3 tests (PASS)

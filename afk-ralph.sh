@@ -16,14 +16,12 @@ fi
 ITERATIONS=$1
 MODEL_OVERRIDE="${2:-auto}"
 
-# Notification helper
+# Notification helper (visual banner + audio)
 notify() {
   local title="$1"
   local msg="$2"
   local sound="${3:-Glass}"
-  osascript <<EOF 2>/dev/null || true
-display notification "$msg" with title "$title" sound name "$sound"
-EOF
+  terminal-notifier -title "$title" -message "$msg" -sound "$sound" 2>/dev/null || true
   say "$msg" 2>/dev/null || true
 }
 

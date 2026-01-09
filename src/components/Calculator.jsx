@@ -1,158 +1,252 @@
-import { useState, useEffect } from 'react'
+import { useReducer, useEffect } from 'react'
 import Display from './Display'
 import ButtonGrid from './ButtonGrid'
 
-function Calculator() {
-  const [displayValue, setDisplayValue] = useState('0')
-  const [firstOperand, setFirstOperand] = useState(null)
-  const [operator, setOperator] = useState(null)
-  const [waitingForSecondOperand, setWaitingForSecondOperand] = useState(false)
-  const [expression, setExpression] = useState('')
-  const [memoryValue, setMemoryValue] = useState(0)
+// Action types
+const ACTIONS = {
+  DIGIT_INPUT: 'digit_input',
+  OPERATOR_PRESS: 'operator_press',
+  EQUALS: 'equals',
+  CLEAR: 'clear',
+  BACKSPACE: 'backspace',
+  TOGGLE_SIGN: 'toggle_sign',
+  PERCENTAGE: 'percentage',
+  MEMORY_CLEAR: 'memory_clear',
+  MEMORY_RECALL: 'memory_recall',
+  MEMORY_ADD: 'memory_add',
+  MEMORY_SUBTRACT: 'memory_subtract'
+}
 
-  const calculate = (first, second, op) => {
-    switch (op) {
-      case '+': return first + second
-      case '-': return first - second
-      case '×': return first * second
-      case '÷': return second !== 0 ? first / second : 'Error'
-      default: return second
+// Initial state
+const initialState = {
+  displayValue: '0',
+  firstOperand: null,
+  operator: null,
+  waitingForSecondOperand: false,
+  expression: '',
+  memoryValue: 0
+}
+
+// Helper function for calculations
+const calculate = (first, second, op) => {
+  switch (op) {
+    case '+': return first + second
+    case '-': return first - second
+    case '×': return first * second
+    case '÷': return second !== 0 ? first / second : 'Error'
+    default: return second
+  }
+}
+
+// Reducer function
+function calculatorReducer(state, action) {
+  switch (action.type) {
+    case ACTIONS.DIGIT_INPUT: {
+      const { value } = action.payload
+
+      if (state.waitingForSecondOperand) {
+        if (value === '.') {
+          return { ...state, displayValue: '0.', waitingForSecondOperand: false }
+        }
+        return { ...state, displayValue: value, waitingForSecondOperand: false }
+      }
+
+      if (value === '.') {
+        if (state.displayValue.includes('.')) return state
+        return { ...state, displayValue: state.displayValue + '.' }
+      }
+
+      if (state.displayValue === '0') {
+        return { ...state, displayValue: value }
+      }
+
+      return { ...state, displayValue: state.displayValue + value }
     }
-  }
 
-  const handleBackspace = () => {
-    setDisplayValue((prev) => {
-      if (prev === '0') return '0'
-      const updated = prev.slice(0, -1)
-      return updated === '' ? '0' : updated
-    })
-  }
+    case ACTIONS.OPERATOR_PRESS: {
+      const { operator } = action.payload
+      const currentValue = parseFloat(state.displayValue)
 
-  const handleMemoryClear = () => {
-    setMemoryValue(0)
-  }
+      if (state.firstOperand === null) {
+        return {
+          ...state,
+          firstOperand: currentValue,
+          operator,
+          expression: `${state.displayValue}${operator}`,
+          waitingForSecondOperand: true
+        }
+      } else if (state.operator) {
+        const result = calculate(state.firstOperand, currentValue, state.operator)
+        return {
+          ...state,
+          displayValue: String(result),
+          firstOperand: result,
+          operator,
+          expression: `${result}${operator}`,
+          waitingForSecondOperand: true
+        }
+      }
 
-  const handleMemoryRecall = () => {
-    setDisplayValue(String(memoryValue))
-    setWaitingForSecondOperand(true)
-  }
+      return {
+        ...state,
+        operator,
+        waitingForSecondOperand: true
+      }
+    }
 
-  const handleMemoryAdd = () => {
-    const currentValue = parseFloat(displayValue)
-    setMemoryValue((prev) => prev + currentValue)
-    setWaitingForSecondOperand(true)
-  }
+    case ACTIONS.EQUALS: {
+      if (state.operator && state.firstOperand !== null) {
+        const currentValue = parseFloat(state.displayValue)
+        const result = calculate(state.firstOperand, currentValue, state.operator)
+        return {
+          ...state,
+          displayValue: String(result),
+          firstOperand: null,
+          operator: null,
+          expression: `${state.firstOperand}${state.operator}${state.displayValue}`,
+          waitingForSecondOperand: false
+        }
+      }
+      return state
+    }
 
-  const handleMemorySubtract = () => {
-    const currentValue = parseFloat(displayValue)
-    setMemoryValue((prev) => prev - currentValue)
-    setWaitingForSecondOperand(true)
+    case ACTIONS.CLEAR: {
+      return {
+        ...state,
+        displayValue: '0',
+        firstOperand: null,
+        operator: null,
+        waitingForSecondOperand: false,
+        expression: ''
+      }
+    }
+
+    case ACTIONS.BACKSPACE: {
+      if (state.displayValue === '0') return state
+      const updated = state.displayValue.slice(0, -1)
+      return {
+        ...state,
+        displayValue: updated === '' ? '0' : updated
+      }
+    }
+
+    case ACTIONS.TOGGLE_SIGN: {
+      const num = parseFloat(state.displayValue)
+      return {
+        ...state,
+        displayValue: String(num * -1)
+      }
+    }
+
+    case ACTIONS.PERCENTAGE: {
+      const num = parseFloat(state.displayValue)
+      return {
+        ...state,
+        displayValue: String(num / 100)
+      }
+    }
+
+    case ACTIONS.MEMORY_CLEAR: {
+      return {
+        ...state,
+        memoryValue: 0
+      }
+    }
+
+    case ACTIONS.MEMORY_RECALL: {
+      return {
+        ...state,
+        displayValue: String(state.memoryValue),
+        waitingForSecondOperand: true
+      }
+    }
+
+    case ACTIONS.MEMORY_ADD: {
+      const currentValue = parseFloat(state.displayValue)
+      return {
+        ...state,
+        memoryValue: state.memoryValue + currentValue,
+        waitingForSecondOperand: true
+      }
+    }
+
+    case ACTIONS.MEMORY_SUBTRACT: {
+      const currentValue = parseFloat(state.displayValue)
+      return {
+        ...state,
+        memoryValue: state.memoryValue - currentValue,
+        waitingForSecondOperand: true
+      }
+    }
+
+    default:
+      return state
   }
+}
+
+function Calculator() {
+  const [state, dispatch] = useReducer(calculatorReducer, initialState)
 
   const handleButtonClick = (value) => {
     // Handle memory functions
     if (value === 'MC') {
-      handleMemoryClear()
+      dispatch({ type: ACTIONS.MEMORY_CLEAR })
       return
     }
 
     if (value === 'MR') {
-      handleMemoryRecall()
+      dispatch({ type: ACTIONS.MEMORY_RECALL })
       return
     }
 
     if (value === 'M+') {
-      handleMemoryAdd()
+      dispatch({ type: ACTIONS.MEMORY_ADD })
       return
     }
 
     if (value === 'M-') {
-      handleMemorySubtract()
+      dispatch({ type: ACTIONS.MEMORY_SUBTRACT })
       return
     }
 
     // Handle backspace/delete
     if (value === '⌫') {
-      handleBackspace()
+      dispatch({ type: ACTIONS.BACKSPACE })
       return
     }
 
     // Handle AC (All Clear)
     if (value === 'AC') {
-      setDisplayValue('0')
-      setFirstOperand(null)
-      setOperator(null)
-      setWaitingForSecondOperand(false)
-      setExpression('')
+      dispatch({ type: ACTIONS.CLEAR })
       return
     }
 
     // Handle +/- (toggle sign)
     if (value === '+/-') {
-      setDisplayValue((prev) => {
-        const num = parseFloat(prev)
-        return String(num * -1)
-      })
+      dispatch({ type: ACTIONS.TOGGLE_SIGN })
       return
     }
 
     // Handle % (percentage)
     if (value === '%') {
-      setDisplayValue((prev) => {
-        const num = parseFloat(prev)
-        return String(num / 100)
-      })
+      dispatch({ type: ACTIONS.PERCENTAGE })
       return
     }
 
     // Handle operators
     if (['+', '-', '×', '÷'].includes(value)) {
-      const currentValue = parseFloat(displayValue)
-
-      if (firstOperand === null) {
-        setFirstOperand(currentValue)
-        setExpression(`${displayValue}${value}`)
-      } else if (operator) {
-        const result = calculate(firstOperand, currentValue, operator)
-        setDisplayValue(String(result))
-        setFirstOperand(result)
-        setExpression(`${result}${value}`)
-      }
-
-      setOperator(value)
-      setWaitingForSecondOperand(true)
+      dispatch({ type: ACTIONS.OPERATOR_PRESS, payload: { operator: value } })
       return
     }
 
     // Handle equals
     if (value === '=') {
-      if (operator && firstOperand !== null) {
-        const currentValue = parseFloat(displayValue)
-        const result = calculate(firstOperand, currentValue, operator)
-        setExpression(`${firstOperand}${operator}${displayValue}`)
-        setDisplayValue(String(result))
-        setFirstOperand(null)
-        setOperator(null)
-        setWaitingForSecondOperand(false)
-      }
+      dispatch({ type: ACTIONS.EQUALS })
       return
     }
 
     // Handle digit/decimal input
-    setDisplayValue((prev) => {
-      if (waitingForSecondOperand) {
-        setWaitingForSecondOperand(false)
-        if (value === '.') return '0.'
-        return value
-      }
-
-      if (value === '.') {
-        if (prev.includes('.')) return prev
-        return prev + '.'
-      }
-      if (prev === '0') return value
-      return prev + value
-    })
+    dispatch({ type: ACTIONS.DIGIT_INPUT, payload: { value } })
   }
 
   const handleKeyDown = (event) => {
@@ -214,7 +308,7 @@ function Calculator() {
     // Backspace for delete last digit
     if (key === 'Backspace') {
       event.preventDefault()
-      handleBackspace()
+      dispatch({ type: ACTIONS.BACKSPACE })
       return
     }
   }
@@ -228,7 +322,7 @@ function Calculator() {
 
   return (
     <div className="calculator">
-      <Display value={displayValue} expression={expression} hasMemory={memoryValue !== 0} />
+      <Display value={state.displayValue} expression={state.expression} hasMemory={state.memoryValue !== 0} />
       <ButtonGrid onButtonClick={handleButtonClick} />
     </div>
   )

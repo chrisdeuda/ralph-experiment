@@ -92,7 +92,7 @@ These tasks are designed to exercise all three model tiers (haiku/sonnet/opus).
   - **AC:** Memory buttons work like iPhone calculator, small indicator when memory has value
 
 #### Complex Tasks (→ Opus)
-- [ ] Refactor Calculator to use useReducer for state management
+- [x] Refactor Calculator to use useReducer for state management
   - **AC:** All existing tests pass, cleaner state logic, actions clearly defined
 - [ ] Architect calculation history with undo feature
   - **AC:** Last 10 calculations stored, undo button reverts to previous state
