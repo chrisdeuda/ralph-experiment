@@ -46,6 +46,17 @@ Each task = one commit. Complete in order. Write tests for each task.
   - Gray utility buttons (AC, +/-, %)
   - 0 button spans 2 columns
 
+### Priority: E2E Testing (DO NEXT)
+- [ ] Set up Playwright for e2e testing
+  - **AC:** `npm run test:e2e` runs and passes
+  - Install Playwright with Chromium only (minimal)
+  - Create e2e/calculator.spec.js with basic tests:
+    - Calculator renders with display showing 0
+    - Clicking digits updates display
+    - Basic calculation works (e.g., 2+3=5)
+  - Add test:e2e script to package.json
+  - Tests run against dev server (localhost:5173)
+
 ### Remaining Features
 - [ ] Implement all operations (+, -, ×, ÷)
   - **AC:** 2+3=5, 5-3=2, 4×3=12, 8÷2=4
@@ -63,5 +74,6 @@ Each task = one commit. Complete in order. Write tests for each task.
 ## Tech Stack
 
 - React (Vite template)
-- Vitest + React Testing Library
+- Vitest + React Testing Library (unit tests)
+- Playwright (e2e tests)
 - Vanilla CSS (iPhone dark theme)

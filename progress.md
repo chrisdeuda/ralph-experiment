@@ -198,6 +198,10 @@ Digit input implemented in Calculator. Clicking digits updates display - first d
 
 iPhone calculator layout implemented with 5×4 grid. All 19 buttons rendered with correct styling classes (digit, operator, utility, wide). Circular button design with dark theme matching iPhone calculator aesthetic.
 
+
+
+also, can you make sure that the ralph once and ralph afk just using the same workflows ( just make sure they are shared so that we dont' need to update 2 code ). Follow the dry principles
+
 ### Tests
 - ButtonGrid.test.jsx: 7 tests (PASS)
   - renders all digit buttons 0-9

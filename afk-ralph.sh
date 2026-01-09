@@ -30,18 +30,20 @@ for ((i=1; i<=$1; i++)); do
      - [HH:MM] INVESTIGATING: [what you're looking into] \
      This creates a thought trail showing your problem-solving process. \
   6. Run linting: npm run lint -- --fix \
-  7. Run tests: npm test (must pass before completing) \
+  7. Run unit tests: npm test (must pass before completing) \
      If tests fail, append: \
      - [HH:MM] TEST FAILED: [which test, why] \
      - [HH:MM] FIX ATTEMPT: [what you're changing] \
-  8. When done, append to progress.md (don't modify earlier entries): \
+  8. Run e2e tests if available: npm run test:e2e (skip if script doesn't exist yet) \
+     If e2e tests fail, debug and fix before completing. \
+  9. When done, append to progress.md (don't modify earlier entries): \
      ### Result \
      **Status:** Completed | **Completed:** [HH:MM] \
      [what was achieved] \
      ### Tests \
      - [test file]: [N] tests (PASS/FAIL) \
-  9. Mark the task as complete in PRD.md by changing [ ] to [x]. \
-  10. Commit all changes with a descriptive message. \
+  10. Mark the task as complete in PRD.md by changing [ ] to [x]. \
+  11. Commit all changes with a descriptive message. \
   ONLY WORK ON A SINGLE TASK. \
   If all tasks are complete, output exactly: COMPLETE")
 
