@@ -46,8 +46,8 @@ Each task = one commit. Complete in order. Write tests for each task.
   - Gray utility buttons (AC, +/-, %)
   - 0 button spans 2 columns
 
-### Priority: E2E Testing (DO NEXT)
-- [ ] Set up Playwright for e2e testing
+### Completed (E2E Testing)
+- [x] Set up Playwright for e2e testing
   - **AC:** `npm run test:e2e` runs and passes
   - Install Playwright with Chromium only (minimal)
   - Create e2e/calculator.spec.js with basic tests:
